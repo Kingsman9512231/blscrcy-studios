@@ -12,6 +12,8 @@ body{font-family:sans-serif;background:#f0f2f5;margin:0}
 .top{background:#1877f2;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:5}
 .top b{font-size:22px}.top div{font-size:13px}
 .top .logos{justify-content:center;margin-bottom:8px}.top .logo{width:64px;height:64px;box-shadow:none}
+#bell{position:absolute;right:14px;top:14px;background:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer}
+#badge{position:absolute;right:6px;top:6px;background:red;color:#fff;border-radius:50%;min-width:22px;height:22px;line-height:22px;font-size:13px;font-weight:bold;display:none;box-shadow:0 0 10px red}
 .box{background:#fff;margin:12px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #0002}
 input,textarea,select{width:100%;box-sizing:border-box;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;background:#fff}
 button{background:#1877f2;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-size:16px;cursor:pointer}
@@ -26,7 +28,7 @@ img.post{width:100%;border-radius:10px;margin-top:8px}
 .num{color:#555;font-size:14px;margin-top:4px}
 .wa{display:inline-block;background:#25d366;color:#fff;text-decoration:none;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:5px;margin-right:5px}
 .blood{background:#e8112d;color:#fff;padding:2px 10px;border-radius:20px;font-weight:bold}
-#cap{background:#f0f2f5;padding:12px;border-radius:10px;white-space:pre-wrap;line-height:1.6}
+#cap{background:#f0f2f5;padding:12px;border-radius:10px;white-space:pre-wrap;line-height:1.7}
 </style></head><body>
 <div id="intro" onclick="this.remove()">
 <div class="logos">
@@ -35,17 +37,23 @@ img.post{width:100%;border-radius:10px;margin-top:8px}
 <h1>BIAM Laboratory School and College</h1>
 <h2>Red Crescent Youth Bogura</h2>
 <p>Made by a member of Red Crescent<br>and a student of BIAM Laboratory School<br>and College Bogura</p></div>
+
 <div class="top">
+<button id="bell" onclick="seenAll()">🔔</button><span id="badge">0</span>
 <div class="logos">
 <div class="logo"><img src="IMG-20261219-WA0008.jpg"></div>
 <div class="logo"><img src="IMG-20261219-WA0009.jpg"></div></div>
 <b>BLSCRCY</b>
 <div>BIAM Laboratory School and College</div>
 <div>Red Crescent Youth Bogura</div></div>
+
 <div class="box" style="text-align:center"><b>আমাদের সম্পর্কে</b>
 <p style="color:#555">BIAM Laboratory School and College, Bogura<br>Red Crescent Youth Bogura<br>
-Made by a member of Red Crescent and a student of BIAM Laboratory School and College Bogura</p></div>
+Made by a member of Red Crescent and a student of BIAM Laboratory School and College Bogura</p>
+<button class="red" onclick="askNotify()">🔔 নোটিফিকেশন চালু করো</button></div>
+
 <div class="box"><h3>👑 লিডার ও সদস্যরা</h3><div id="people"></div><div id="members"></div></div>
+
 <div class="box"><h3>📝 সদস্য হওয়ার ফরম</h3>
 <input id="fn" placeholder="তোমার পুরা নাম">
 <input id="fc" placeholder="শ্রেণি ও শাখা (যেমন: ৯ম, ক)">
@@ -55,19 +63,20 @@ Made by a member of Red Crescent and a student of BIAM Laboratory School and Col
 <input id="fp" placeholder="মোবাইল নম্বর">
 <textarea id="fm" placeholder="কিছু বলতে চাইলে লেখো"></textarea>
 <button class="green" style="width:100%" onclick="sendForm()">💬 হোয়াটসঅ্যাপে পাঠাও</button></div>
-<div class="box"><h3>✍️ বাংলায় ক্যাপশন বানাও</h3>
-<select id="topic">
-<option>রক্তদান</option><option>বৃক্ষরোপণ</option><option>সচেতনতা</option>
-<option>প্রাথমিক চিকিৎসা</option><option>শীতবস্ত্র বিতরণ</option><option>পরিষ্কার পরিচ্ছন্নতা</option>
-<option>ডেঙ্গু সতর্কতা</option><option>বন্যায় সাহায্য</option></select>
-<button style="width:100%" onclick="caption()">ক্যাপশন বানাও</button>
-<p id="cap">বাটনে চাপ দিলেই ক্যাপশন আসবো।</p>
+
+<div class="box"><h3>✍️ বাংলায় বড় ক্যাপশন বানাও</h3>
+<p style="color:#666;font-size:14px">যেই বিষয়ে চাও লেখো। যেমন: International Day of Education, রক্তদান, বৃক্ষরোপণ, ঈদ, জন্মদিন</p>
+<input id="topic" placeholder="বিষয় লেখো... যেমন: International Day of Education">
+<button style="width:100%" onclick="caption()">বড় ক্যাপশন বানাও</button>
+<p id="cap">বিষয় লেইখা বাটনে চাপ দিলেই বড় ক্যাপশন আসবো।</p>
 <button class="gray" style="width:100%" onclick="navigator.clipboard.writeText(document.getElementById('cap').innerText);alert('কপি হইছে ✅')">ক্যাপশন কপি করো</button></div>
+
 <div id="auth" class="box"><h3>লগইন / নতুন অ্যাকাউন্ট</h3>
 <input id="u" placeholder="তোমার নাম (ইংরেজিতে, যেমন: safi)">
 <input id="p" type="password" placeholder="পাসওয়ার্ড">
 <button onclick="login()">ঢোকো</button>
 <p style="color:#666;font-size:13px">নতুন হইলে একইভাবে নাম আর পাসওয়ার্ড দিলেই অ্যাকাউন্ট হইয়া যাইবো।</p></div>
+
 <div id="app" style="display:none">
 <div class="box"><b id="me"></b> <button class="gray" style="float:right" onclick="out()">বের হও</button>
 <textarea id="t" placeholder="কী ভাবতেছো? লেখো..."></textarea>
@@ -75,6 +84,7 @@ Made by a member of Red Crescent and a student of BIAM Laboratory School and Col
 <label><input type="checkbox" id="isLeader" style="width:auto"> 👑 লিডার হিসাবে পোস্ট (পিন লাগবো)</label>
 <input id="pin" type="password" placeholder="লিডার পিন (শুধু লিডার পোস্টে)">
 <button onclick="post()" style="width:100%">পোস্ট দাও</button></div>
+
 <div class="box"><h3>👑 লিডারের সেটিং</h3>
 <p style="color:#666;font-size:13px">প্রথমবার পিন বসাইলে সেভ হইয়া যাইবো। পরে বদলাইতে আগের পিন লাগবো।</p>
 <input id="oldPin" type="password" placeholder="আগের পিন (প্রথমবার খালি রাখো)">
@@ -86,10 +96,12 @@ Made by a member of Red Crescent and a student of BIAM Laboratory School and Col
 <select id="mb"><option>A+</option><option>A-</option><option>B+</option><option>B-</option>
 <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
 <button style="width:100%" onclick="addMember()">তালিকায় যোগ করো</button></div>
+
 <div id="feed"></div></div>
+
 <script>
 const DB="https://blscrcy-9cdb6-default-rtdb.asia-southeast1.firebasedatabase.app";
-let me=localStorage.me||"";
+let me=localStorage.me||"", totalMsg=0, firstLoad=true;
 const $=id=>document.getElementById(id);
 const esc=s=>(s||"").replace(/</g,"&lt;");
 const PEOPLE=[
@@ -133,17 +145,38 @@ function sendForm(){
  "\nরক্তের গ্রুপ: "+$("fb").value+"\nমোবাইল: "+$("fp").value+"\nকথা: "+$("fm").value;
  location.href="https://wa.me/8801789806397?text="+encodeURIComponent(msg);
 }
-const CAPS={
-"রক্তদান":["🩸 রক্ত দিন, জীবন বাঁচান।\nতোমার এক ব্যাগ রক্তই কারো বেঁচে থাকার কারণ হইতে পারে।\n#RedCrescent #BLSCRCY #রক্তদান","🩸 আজ আমি রক্ত দিলাম, তুমি কবে দিবা?\nমানবতার সেবায় এগিয়ে আসো।\n#BLSCRCY #RedCrescentYouth"],
-"বৃক্ষরোপণ":["🌳 গাছ লাগান, পরিবেশ বাঁচান।\nআজকের ছোট চারাই আগামী দিনের ছায়া।\n#BLSCRCY #বৃক্ষরোপণ"],
-"সচেতনতা":["📢 সচেতন হোন, নিরাপদ থাকুন।\nনিজে জানুন, অন্যকেও জানান।\n#BLSCRCY #সচেতনতা"],
-"প্রাথমিক চিকিৎসা":["⛑️ প্রাথমিক চিকিৎসা জানা থাকলে বিপদে জীবন বাঁচানো যায়।\nপ্রশিক্ষণে যোগ দিন।\n#BLSCRCY #FirstAid"],
-"শীতবস্ত্র বিতরণ":["🧣 উষ্ণতা ছড়িয়ে দিন।\nতোমার পুরনো শীতের কাপড়ই কারো শীতের ভরসা।\n#BLSCRCY #শীতবস্ত্র"],
-"পরিষ্কার পরিচ্ছন্নতা":["🧹 পরিষ্কার স্কুল, সুস্থ আমরা।\nময়লা ডাস্টবিনে ফেলুন।\n#BLSCRCY #পরিচ্ছন্নতা"],
-"ডেঙ্গু সতর্কতা":["🦟 জমে থাকা পানি ফেলে দিন, ডেঙ্গু থেকে বাঁচুন।\n#BLSCRCY #ডেঙ্গু_সতর্কতা"],
-"বন্যায় সাহায্য":["🤲 বন্যায় ক্ষতিগ্রস্ত মানুষের পাশে দাঁড়ান।\nমানুষ মানুষের জন্য।\n#BLSCRCY #RedCrescent"]};
-function caption(){let a=CAPS[$("topic").value];
- $("cap").innerText=a[Math.floor(Math.random()*a.length)]}
+function caption(){
+ let t=$("topic").value.trim();
+ if(!t)return alert("আগে বিষয়টা লেখো");
+ let low=t.toLowerCase(), icon="🌟", main="", tag=t.replace(/[^a-zA-Z0-9\u0980-\u09FF ]/g,"").replace(/ /g,"");
+ if(low.includes("education")||t.includes("শিক্ষা")){icon="🎓";
+  main="শিক্ষাই আলো, শিক্ষাই শক্তি। একটি বই, একটি কলম আর একজন শিক্ষকই বদলে দিতে পারে পুরো পৃথিবী।\n\nআজকের এই দিনে আমাদের অঙ্গীকার হোক, কোনো শিশু যেন শিক্ষা থেকে বঞ্চিত না হয়। জ্ঞান অর্জনের পথে এগিয়ে যাক প্রতিটি শিক্ষার্থী, আলোকিত হোক প্রতিটি পরিবার, গড়ে উঠুক একটি সুন্দর ও মানবিক বাংলাদেশ।\n\nআমরা বিশ্বাস করি, শিক্ষা শুধু পরীক্ষায় পাস করার জন্য নয়, শিক্ষা মানুষকে মানুষ বানায়, শেখায় সততা, শৃঙ্খলা, মানবতা আর দেশপ্রেম।";}
+ else if(low.includes("blood")||t.includes("রক্ত")){icon="🩸";
+  main="রক্ত দিন, জীবন বাঁচান। আপনার দেওয়া এক ব্যাগ রক্তই হতে পারে কারো মায়ের হাসি, কারো বাবার বেঁচে থাকা, কারো সন্তানের নতুন জীবন।\n\nরক্তের কোনো বিকল্প নেই, মানুষের রক্তই মানুষকে বাঁচায়। তাই ভয় না পেয়ে এগিয়ে আসুন, নিয়মিত রক্তদান করুন এবং অন্যকেও উৎসাহিত করুন।\n\nআজ আপনি কারো জন্য এগিয়ে এলে, কাল আপনার প্রয়োজনে কেউ না কেউ ঠিকই এগিয়ে আসবে। এটাই মানবতা, এটাই রেড ক্রিসেন্টের শিক্ষা।";}
+ else if(t.includes("গাছ")||t.includes("বৃক্ষ")||low.includes("tree")){icon="🌳";
+  main="গাছ লাগান, পরিবেশ বাঁচান। আজকের ছোট্ট একটি চারাই আগামী দিনের ছায়া, অক্সিজেন আর প্রাণের আশ্রয়।\n\nআসুন, আমরা প্রত্যেকে অন্তত একটি করে গাছ লাগাই এবং তার যত্ন নিই। সবুজে ভরে উঠুক আমাদের স্কুল, আমাদের বগুড়া, আমাদের বাংলাদেশ।";}
+ else if(t.includes("ঈদ")||low.includes("eid")){icon="🌙";
+  main="ঈদ মোবারক! সবার জীবনে বয়ে আসুক শান্তি, সুখ আর সমৃদ্ধি।\n\nঈদের আনন্দ শুধু নিজের মধ্যে সীমাবদ্ধ না রেখে ছড়িয়ে দিই সবার মাঝে, বিশেষ করে যারা অসহায় ও দরিদ্র। ভাগ করে নেওয়ার মাঝেই ঈদের আসল আনন্দ।";}
+ else{
+  main="আজকের এই বিশেষ দিনে আমরা সবাই একসাথে এগিয়ে যাওয়ার অঙ্গীকার করি। ছোট ছোট ভালো কাজই একদিন বড় পরিবর্তন আনে।\n\nআমরা বিশ্বাস করি, সচেতনতা, মানবতা আর একতাই পারে আমাদের সমাজকে সুন্দর করে তুলতে। আসুন, নিজে জানি, অন্যকেও জানাই এবং সবাই মিলে ভালো কাজে অংশ নিই।\n\nআপনাদের সবার সহযোগিতা ও ভালোবাসাই আমাদের এগিয়ে যাওয়ার শক্তি। পাশে থাকুন, সাথে থাকুন।";}
+ $("cap").innerText=icon+" "+t+" "+icon+"\n\n"+main+
+ "\n\n— Red Crescent Youth Bogura\nBIAM Laboratory School and College, Bogura\n\n#"+tag+" #BLSCRCY #RedCrescentYouth #BIAM #Bogura #মানবতা";
+}
+async function askNotify(){
+ if(!("Notification" in window))return alert("এই মোবাইলে নোটিফিকেশন চলবো না");
+ let p=await Notification.requestPermission();
+ alert(p==="granted"?"নোটিফিকেশন চালু হইছে ✅":"নোটিফিকেশন চালু হয় নাই, Allow চাপ দাও");
+}
+function updateBadge(){
+ let seen=+localStorage.seenMsg||0, n=totalMsg-seen;
+ if(n>0){$("badge").style.display="block";$("badge").textContent=n>99?"99+":n}
+ else $("badge").style.display="none";
+ return n;
+}
+function seenAll(){
+ localStorage.seenMsg=totalMsg;updateBadge();
+ let f=$("feed");if(f)f.scrollIntoView({behavior:"smooth"});
+}
 async function getLeader(){return await(await fetch(DB+"/leader.json")).json()||{}}
 async function saveLeader(){
  let L=await getLeader();
@@ -177,7 +210,7 @@ async function login(){
 }
 function out(){localStorage.removeItem("me");location.reload()}
 function show(){if(!me)return;$("auth").style.display="none";$("app").style.display="block";
- $("me").textContent="👤 "+me;load();setInterval(load,4000)}
+ $("me").textContent="👤 "+me;load()}
 function shrink(file){return new Promise(res=>{
  if(!file)return res("");
  let img=new Image();img.onload=()=>{
@@ -197,10 +230,18 @@ async function post(){
  let img=await shrink($("f").files[0]);
  if(!$("t").value.trim()&&!img)return alert("কিছু লেখো বা ছবি দাও");
  await fetch(DB+"/posts.json",{method:"POST",body:JSON.stringify({u:me,t:$("t").value,img,leader,time:Date.now(),likes:{},cmts:{}})});
- $("t").value="";$("f").value="";load();
+ $("t").value="";$("f").value="";await load();seenAll();
 }
 async function load(){
  let d=await(await fetch(DB+"/posts.json")).json()||{};
+ let old=totalMsg;
+ totalMsg=Object.values(d).reduce((s,x)=>s+1+Object.keys(x.cmts||{}).length,0);
+ let n=updateBadge();
+ if(!firstLoad&&totalMsg>old&&"Notification" in window&&Notification.permission==="granted"){
+  new Notification("BLSCRCY",{body:"নতুন মেসেজ আসছে 🔔 মোট "+n+"টা দেখা বাকি"});
+ }
+ firstLoad=false;
+ if(!me)return;
  $("feed").innerHTML=Object.keys(d).reverse().map(id=>{let x=d[id],lk=Object.keys(x.likes||{}).length;
   let cm=Object.values(x.cmts||{}).map(c=>`<div class="cmt"><b>${esc(c.u)}:</b> ${esc(c.t)}</div>`).join("");
   return `<div class="box"><div class="name">${x.leader?"👑 লিডার: ":"👤 "}${esc(x.u)}</div>
@@ -214,6 +255,6 @@ async function load(){
 async function like(id){await fetch(DB+"/posts/"+id+"/likes/"+me+".json",{method:"PUT",body:"true"});load()}
 async function del(id){if(confirm("মুইছা ফেলবা?")){await fetch(DB+"/posts/"+id+".json",{method:"DELETE"});load()}}
 async function cmt(id){let v=$("c"+id).value.trim();if(!v)return;
- await fetch(DB+"/posts/"+id+"/cmts.json",{method:"POST",body:JSON.stringify({u:me,t:v})});load()}
-loadInfo();show();
+ await fetch(DB+"/posts/"+id+"/cmts.json",{method:"POST",body:JSON.stringify({u:me,t:v})});await load();seenAll()}
+loadInfo();show();load();setInterval(load,5000);
 </script></body></html>
