@@ -6,7 +6,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#f2f3f7;color:#111;padding-bottom:86px}
 #intro{position:fixed;inset:0;background:radial-gradient(circle,#3a0d12,#000 72%);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;animation:out 1s ease 7s forwards}
-.logos{display:flex;gap:16px}.logos div{width:122px;height:122px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 0 35px #ff2233;animation:come 1.6s both}
+.logos{display:flex;gap:16px}.logos div{width:126px;height:126px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 0 35px #ff2233;animation:come 1.6s both}
 .logos div:last-child{animation-delay:1.2s;box-shadow:0 0 35px #2277ff}
 .logos img{width:100%;height:100%;object-fit:contain}
 #intro h1{margin-top:22px;font-size:26px;opacity:0;animation:up 1.4s ease 2.4s both}
@@ -21,15 +21,16 @@ header{background:linear-gradient(90deg,#7b2ff7,#00c6ff);color:#fff;padding:14px
 #search{width:100%;margin-top:12px;padding:14px 16px;border:none;border-radius:14px;font-size:16px;outline:none}
 .chips{display:flex;gap:8px;overflow:auto;padding:12px 16px}
 .chips button{border:none;background:#fff;padding:9px 15px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 8px #0001}
-main{padding:0 16px;max-width:1100px;margin:auto}
-h3{margin:16px 0 10px}
+main{padding:0 16px;max-width:1100px;margin:auto}h3{margin:16px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
-.card{height:168px;border-radius:16px;padding:13px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;font-weight:bold;cursor:pointer;box-shadow:0 4px 14px #0002}
-.card small{font-weight:normal;opacity:.9}
-.card img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-.photo{padding:0;overflow:hidden;background:#ddd}
+.card{height:176px;border-radius:16px;padding:13px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;font-weight:bold;cursor:pointer;box-shadow:0 4px 14px #0002;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;width:150px;height:150px;border:22px solid #ffffff2e;border-radius:50%;right:-55px;top:-55px}
+.card .ic{font-size:46px;margin-bottom:auto}
+.card small{font-weight:normal;opacity:.92}
+.photo{padding:0}.photo:before{display:none}
+.photo img{width:100%;height:100%;object-fit:cover}
 .stick{background:#fff;color:#111;align-items:center;justify-content:center;font-size:52px;height:104px}
-.stick small{font-size:13px;margin-top:6px}
+.stick:before{display:none}.stick small{font-size:13px;margin-top:6px}
 #stage{background:#e8eaf2;border-radius:18px;padding:12px;display:flex;justify-content:center;overflow:auto}
 canvas{max-width:100%;border-radius:6px;box-shadow:0 6px 24px #0003;touch-action:none;background:#fff}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
@@ -42,9 +43,7 @@ input[type=color]{height:42px;padding:2px}
 .bgs{display:flex;gap:8px;flex-wrap:wrap}.bgs button{width:44px;height:44px;border-radius:12px;border:2px solid #fff;box-shadow:0 2px 8px #0002}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:8px 2px;box-shadow:0 -3px 16px #0002;z-index:10}
 nav button{background:none;border:none;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav span{font-size:21px}
-.hide{display:none}
-#msg{color:#555;margin:8px 0}
+nav span{font-size:21px}.hide{display:none}#msg{color:#555;margin:8px 0}
 </style></head><body>
 <div id="intro" onclick="this.remove()">
 <div class="logos"><div id="rcBox"></div><div id="blBox"></div></div>
@@ -53,22 +52,22 @@ nav span{font-size:21px}
 <header><div class="top"><b>BLSCRCY STUDIOS</b>
 <div><span id="user"></span><button onclick="signin('Google')">G</button>
 <button onclick="signin('Facebook')" style="background:#1877f2;color:#fff">f</button></div></div>
-<input id="search" placeholder="🔍 পোস্টার, ছবি, স্টিকার খুঁজো... যেমন: রক্তদান, ঈদ, tree">
-</header>
-<div class="chips" id="chips"></div>
+<input id="search" placeholder="🔍 পোস্টার খুঁজো... রক্তদান, ঈদ, birthday, logo, education">
+</header><div class="chips" id="chips"></div>
 <main>
 <section id="sec-home"><h3 id="homeTitle">তোমার জন্য টেমপ্লেট</h3><p id="msg"></p>
-<div class="grid" id="temps"></div>
-<h3>ছবি</h3><div class="grid" id="photos"></div></section>
+<div class="grid" id="temps"></div><h3>ছবি</h3><div class="grid" id="photos"></div></section>
 <section id="sec-elements" class="hide"><h3>এলিমেন্ট ও স্টিকার</h3>
 <div class="bar"><button onclick="addLogo('rc')">🌙 Red Crescent লোগো</button>
 <button onclick="addLogo('bl')">🏫 BIAM লোগো</button>
-<button onclick="addShape('circle')">⭕ বৃত্ত</button>
+<button onclick="addShape('ring')">⭕ গোল দাগ</button>
+<button onclick="addShape('circle')">🔴 বৃত্ত</button>
 <button onclick="addShape('rect')">⬛ চারকোনা</button>
-<button onclick="addShape('line')">➖ দাগ</button></div>
+<button onclick="addShape('wave')">🌊 ঢেউ</button>
+<button onclick="addShape('dots')">••• বিন্দু</button></div>
 <div class="grid" id="sticks"></div></section>
 <section id="sec-text" class="hide"><h3>লেখা যোগ করো</h3><div class="bar">
-<button onclick="addText('শিরোনাম',110)"><b style="font-size:22px">শিরোনাম যোগ করো</b></button>
+<button onclick="addText('শিরোনাম',110)"><b style="font-size:22px">শিরোনাম</b></button>
 <button onclick="addText('ছোট শিরোনাম',64)"><b>ছোট শিরোনাম</b></button>
 <button onclick="addText('সাধারণ লেখা এখানে লেখো',42)">সাধারণ লেখা</button></div></section>
 <section id="sec-upload" class="hide"><h3>আপলোড ও ভিডিও</h3><div class="bar">
@@ -76,95 +75,136 @@ nav span{font-size:21px}
 <label>🎬 ছবি দিয়া ভিডিও<input type="file" accept="image/*" multiple hidden onchange="makeVideo(event)"></label>
 <span id="vmsg"></span></div></section>
 <section id="sec-bg" class="hide"><h3>ব্যাকগ্রাউন্ড রঙ</h3><div class="bgs" id="bgs"></div></section>
-<h3>ডিজাইন</h3>
-<div class="bar"><button onclick="undo()">↩ আগেরটা</button>
+<h3>ডিজাইন</h3><div class="bar"><button onclick="undo()">↩ আগেরটা</button>
 <button onclick="save()">💾 সেভ</button>
 <button class="red" onclick="download()">⬇ Download</button></div>
 <div id="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
 <div class="panel">
 <div><label>লেখা</label><textarea id="txt" rows="2"></textarea></div>
 <div><label>রঙ</label><input type="color" id="col" value="#e8112d"></div>
-<div><label>সাইজ</label><input type="range" id="size" min="18" max="500" value="80"></div>
-<div><label>ফন্ট</label><select id="font">
-<option>sans-serif</option><option>serif</option><option>monospace</option>
-<option>cursive</option><option>fantasy</option><option>Arial Black</option>
-<option>Georgia</option><option>Impact</option></select></div>
+<div><label>সাইজ</label><input type="range" id="size" min="18" max="600" value="80"></div>
+<div><label>ফন্ট</label><select id="font"><option>sans-serif</option><option>serif</option>
+<option>monospace</option><option>cursive</option><option>fantasy</option>
+<option>Arial Black</option><option>Georgia</option><option>Impact</option></select></div>
 <div><label>ঘোরাও</label><input type="range" id="rot" min="-180" max="180" value="0"></div>
 <div><label>স্বচ্ছতা</label><input type="range" id="op" min="10" max="100" value="100"></div>
-<div><label>কাজ</label><div class="bar">
-<button onclick="dup()">কপি</button><button onclick="del()">মুছো</button>
-<button onclick="layer(1)">উপরে</button><button onclick="layer(-1)">নিচে</button></div></div>
-</div></main>
-<nav>
-<button onclick="show('home')"><span>🏠</span>হোম</button>
+<div><label>কাজ</label><div class="bar"><button onclick="dup()">কপি</button>
+<button onclick="del()">মুছো</button><button onclick="layer(1)">উপরে</button>
+<button onclick="layer(-1)">নিচে</button></div></div></div></main>
+<nav><button onclick="show('home')"><span>🏠</span>হোম</button>
 <button onclick="show('home')"><span>🎨</span>টেমপ্লেট</button>
 <button onclick="show('elements')"><span>⭐</span>এলিমেন্ট</button>
 <button onclick="show('text')"><span>T</span>লেখা</button>
 <button onclick="show('upload')"><span>⬆</span>আপলোড</button>
-<button onclick="show('bg')"><span>🖌</span>ব্যাকগ্রাউন্ড</button>
-</nav>
+<button onclick="show('bg')"><span>🖌</span>ব্যাকগ্রাউন্ড</button></nav>
 <script>
 const RC_URLS=[
-"https://sparkengineering-bd.com/wp-content/uploads/2025/11/Bangladesh_Red_Crescent_Society_Logo-1024x1024.png",
-"https://images.weserv.nl/?url=sparkengineering-bd.com/wp-content/uploads/2025/11/Bangladesh_Red_Crescent_Society_Logo-1024x1024.png",
-"https://logodix.com/logo/1151919.jpg"];
+"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/512px-Bangladesh_Red_Crescent_Society_Logo.svg.png",
+"https://sparkengineering-bd.com/wp-content/uploads/2025/11/Bangladesh_Red_Crescent_Society_Logo-1024x1024.png"];
 const BL_URLS=[
 "https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg",
 "https://images.weserv.nl/?url=blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg"];
 function loadImg(urls,i,ok,fail){if(i>=urls.length)return fail&&fail();
 let im=new Image();im.crossOrigin="anonymous";
 im.onload=()=>ok(im);im.onerror=()=>loadImg(urls,i+1,ok,fail);im.src=urls[i]}
-let logoImgs={};
+let logoImgs={},pending=[];
 function crescent(){let c=document.createElement("canvas");c.width=c.height=500;let g=c.getContext("2d");
-g.fillStyle="#fff";g.fillRect(0,0,500,500);g.fillStyle="#006a4e";
-g.beginPath();g.arc(250,250,235,0,7);g.fill();g.fillStyle="#fff";
-g.beginPath();g.arc(250,250,180,0,7);g.fill();g.fillStyle="#e8112d";
-g.beginPath();g.arc(235,250,125,0,7);g.fill();g.fillStyle="#fff";
-g.beginPath();g.arc(285,250,105,0,7);g.fill();return c}
-loadImg(RC_URLS,0,im=>{logoImgs.rc=im;rcBox.innerHTML="";rcBox.appendChild(im);draw()},
-()=>{logoImgs.rc=crescent();rcBox.innerHTML="<div style='font-size:74px'>🌙</div>";draw()});
-loadImg(BL_URLS,0,im=>{logoImgs.bl=im;blBox.innerHTML="";blBox.appendChild(im);draw()},
-()=>{blBox.innerHTML="<b style='color:#1246a0;font-size:34px'>BLSC</b>"});
+g.fillStyle="#fff";g.fillRect(0,0,500,500);g.fillStyle="#007642";
+g.beginPath();g.arc(250,250,240,0,7);g.fill();g.fillStyle="#fff";
+g.beginPath();g.arc(250,250,182,0,7);g.fill();g.fillStyle="#ce181e";
+g.beginPath();g.arc(232,250,126,0,7);g.fill();g.fillStyle="#fff";
+g.beginPath();g.arc(284,250,106,0,7);g.fill();return c}
+logoImgs.rc=crescent();rcBox.innerHTML="<span style='font-size:76px'>🌙</span>";
+loadImg(RC_URLS,0,im=>{logoImgs.rc=im;rcBox.innerHTML="";rcBox.appendChild(im.cloneNode());
+els.forEach(e=>{if(e.logo=="rc")e.img=im});draw()});
+loadImg(BL_URLS,0,im=>{logoImgs.bl=im;blBox.innerHTML="";blBox.appendChild(im.cloneNode());
+els.forEach(e=>{if(e.logo=="bl")e.img=im});draw()},
+()=>blBox.innerHTML="<b style='color:#1246a0;font-size:34px'>BLSC</b>");
 let cv=document.getElementById("cv"),x=cv.getContext("2d");
-let els=[],sel=null,bg=["#e8112d","#7a0013"],drag=null,hist=[];
-const T=[
-["রক্তদান","রক্ত দিন, জীবন বাঁচান","#e8112d","#7a0013","blood donation red"],
-["বৃক্ষরোপণ","গাছ লাগান, পরিবেশ বাঁচান","#00a651","#004d26","tree plant green"],
-["সচেতনতা","সচেতন হোন, নিরাপদ থাকুন","#0077ff","#002b66","awareness safety"],
-["ভর্তি চলছে","BIAM Laboratory School and College","#7b2ff7","#2b0057","admission school"],
-["ঈদ মোবারক","সবার জন্য শুভেচ্ছা","#00b894","#00594a","eid islamic"],
-["২১ ফেব্রুয়ারি","শহীদদের প্রতি শ্রদ্ধা","#111111","#e8112d","language martyrs"],
-["২৬ মার্চ","স্বাধীনতা দিবস","#006a4e","#f42a41","independence bangladesh"],
-["১৬ ডিসেম্বর","বিজয় দিবস","#f42a41","#006a4e","victory bangladesh"],
-["জন্মদিন","শুভ জন্মদিন","#ff8c00","#ff00c8","birthday party"],
-["বিয়ে","শুভ বিবাহ","#b8860b","#5c2e00","wedding gold"],
-["খেলাধুলা","ক্রিকেট টুর্নামেন্ট","#0aa64a","#063","cricket sports"],
-["শিক্ষা","পড়াশোনায় মন দাও","#1246a0","#00c6ff","education book"],
-["স্বাস্থ্য","সুস্থ থাকো, ভালো থাকো","#00b4db","#0083b0","health doctor"],
-["বন্যা সতর্কতা","নিরাপদ জায়গায় যান","#37474f","#102027","flood warning"],
-["লোগো ডিজাইন","তোমার নাম লেখো","#232526","#414345","logo brand"],
-["খালি পোস্টার","নিজের মতো সাজাও","#ffffff","#dddddd","blank white"]];
+let els=[],sel=null,bg=["#1246a0","#00c6ff"],drag=null,hist=[];
+const RAW=[
+["আন্তর্জাতিক শিক্ষা দিবস","শিক্ষাই আলো, শিক্ষাই শক্তি","🎓","#1246a0","#00c6ff","24 জানুয়ারি","education day school"],
+["রক্তদান কর্মসূচি","রক্ত দিন, জীবন বাঁচান","🩸","#e8112d","#7a0013","আজই আসুন","blood donation"],
+["বৃক্ষরোপণ","গাছ লাগান, পরিবেশ বাঁচান","🌳","#00a651","#004d26","সবুজ বাংলাদেশ","tree plant environment"],
+["বিশ্ব পরিবেশ দিবস","প্রকৃতিকে ভালোবাসুন","🌍","#009688","#004d40","৫ জুন","environment day"],
+["বিশ্ব পানি দিবস","পানি বাঁচান, জীবন বাঁচান","💧","#0288d1","#01579b","২২ মার্চ","water day"],
+["বিশ্ব স্বাস্থ্য দিবস","সুস্থ থাকো, ভালো থাকো","🏥","#00b4db","#0083b0","৭ এপ্রিল","health day"],
+["নারী দিবস","নারীর ক্ষমতায়ন","🌸","#ec407a","#880e4f","৮ মার্চ","women day"],
+["শিশু দিবস","প্রতিটি শিশুর হাসি","🧒","#ff9800","#e65100","২০ নভেম্বর","children day"],
+["শিক্ষক দিবস","শিক্ষকদের প্রতি শ্রদ্ধা","📚","#5e35b1","#311b92","৫ অক্টোবর","teacher day"],
+["মা দিবস","মায়ের ভালোবাসা","💐","#f06292","#ad1457","","mother day"],
+["বাবা দিবস","বাবা মানেই ভরসা","👨","#3949ab","#1a237e","","father day"],
+["ভালোবাসা দিবস","ভালোবাসায় ভরে উঠুক","❤️","#e91e63","#880e4f","১৪ ফেব্রুয়ারি","valentine love"],
+["ঈদ মোবারক","সবার জন্য শুভেচ্ছা","🌙","#00b894","#00594a","","eid mubarak islamic"],
+["রমজান মোবারক","সংযম ও ইবাদতের মাস","🕌","#00695c","#00332e","","ramadan"],
+["পূজার শুভেচ্ছা","শারদীয় শুভেচ্ছা","🪔","#fb8c00","#bf360c","","puja durga"],
+["বড়দিন","Merry Christmas","🎄","#c62828","#1b5e20","২৫ ডিসেম্বর","christmas"],
+["নববর্ষ","শুভ নববর্ষ","🎆","#7b2ff7","#2b0057","১ জানুয়ারি","new year"],
+["পহেলা বৈশাখ","এসো হে বৈশাখ","🎏","#d32f2f","#f9a825","১৪ এপ্রিল","pohela boishakh"],
+["২১ ফেব্রুয়ারি","শহীদদের প্রতি শ্রদ্ধা","🌺","#111111","#e8112d","ভাষা দিবস","language martyrs"],
+["২৬ মার্চ","স্বাধীনতা দিবস","🇧🇩","#006a4e","#f42a41","","independence bangladesh"],
+["১৬ ডিসেম্বর","বিজয় দিবস","🏆","#f42a41","#006a4e","","victory bangladesh"],
+["শুভ জন্মদিন","অনেক অনেক শুভেচ্ছা","🎂","#ff8c00","#ff00c8","","birthday cake party"],
+["জন্মদিনের দাওয়াত","আসতে ভুলো না","🎈","#00c6ff","#7b2ff7","তারিখ লেখো","birthday invitation"],
+["শুভ বিবাহ","দুটি মনের মিলন","💍","#b8860b","#5c2e00","","wedding marriage"],
+["বিয়ের দাওয়াত","আপনি আমন্ত্রিত","💌","#ad1457","#4a0030","তারিখ লেখো","wedding invitation"],
+["ভর্তি চলছে","BIAM Laboratory School and College","🏫","#1246a0","#7b2ff7","সীমিত আসন","admission school college"],
+["পরীক্ষার শুভেচ্ছা","ভালো করে পরীক্ষা দাও","✏️","#00897b","#004d40","","exam good luck"],
+["ফলাফল প্রকাশ","অভিনন্দন সবাইকে","🎉","#f9a825","#e65100","","result congratulations"],
+["ক্রিকেট টুর্নামেন্ট","খেলা হবে","🏏","#0aa64a","#063d1e","মাঠে দেখা হবে","cricket sports tournament"],
+["ফুটবল ম্যাচ","গোলের উৎসব","⚽","#1565c0","#0d2a54","","football match"],
+["লোগো ডিজাইন","তোমার ব্র্যান্ডের নাম","◆","#232526","#414345","","logo brand design"],
+["কফি শপ লোগো","স্বাদে অতুলনীয়","☕","#6d4c41","#3e2723","","coffee logo cafe"],
+["রেস্টুরেন্ট","আজকের স্পেশাল মেনু","🍔","#e65100","#bf360c","৫০% ছাড়","restaurant food sale"],
+["ব্যবসার অফার","বিশাল ছাড় চলছে","🛍️","#d81b60","#6a0030","শুধু আজ","sale business offer"],
+["অনলাইন শপ","ঘরে বসে অর্ডার করুন","📱","#5e35b1","#00acc1","","online shop"],
+["চাকরির বিজ্ঞপ্তি","যোগ্য প্রার্থী আবেদন করুন","💼","#37474f","#102027","শেষ তারিখ লেখো","job vacancy"],
+["সচেতনতা","সচেতন হোন, নিরাপদ থাকুন","📢","#0077ff","#002b66","","awareness safety"],
+["ডেঙ্গু সতর্কতা","মশা থেকে বাঁচুন","🦟","#c0ca33","#558b2f","","dengue mosquito"],
+["বন্যা সতর্কতা","নিরাপদ জায়গায় যান","🌊","#37474f","#102027","","flood warning"],
+["আগুন থেকে সাবধান","সতর্ক থাকুন","🔥","#e64a19","#7f1d00","","fire safety"],
+["প্রাথমিক চিকিৎসা","প্রশিক্ষণে যোগ দিন","⛑️","#e8112d","#ffffff","","first aid training"],
+["স্বেচ্ছাসেবক ডাক","মানবতার সেবায় এগিয়ে আসুন","🤲","#006a4e","#003d2b","","volunteer red crescent"],
+["শীতবস্ত্র বিতরণ","উষ্ণতা ছড়িয়ে দিন","🧣","#0277bd","#4fc3f7","","winter clothes donation"],
+["ইফতার বিতরণ","সবার সাথে ভাগ করে নিন","🍽️","#00897b","#f9a825","","iftar donation"],
+["কুরবানির ঈদ","ত্যাগের মহিমা","🐄","#2e7d32","#f9a825","","eid ul adha qurbani"],
+["হজ মোবারক","আল্লাহ কবুল করুন","🕋","#263238","#b8860b","","hajj"],
+["সাংস্কৃতিক অনুষ্ঠান","গান, নাচ আর কবিতা","🎤","#8e24aa","#ff4081","তারিখ লেখো","cultural program music"],
+["বিজ্ঞান মেলা","নতুন আবিষ্কারের খোঁজে","🔬","#006064","#00bfa5","","science fair"],
+["বই মেলা","বই পড়ুন, জ্ঞান বাড়ান","📖","#6a1b9a","#f9a825","","book fair"],
+["ছবি আঁকা প্রতিযোগিতা","রঙে রঙে মন","🎨","#fb8c00","#d81b60","","drawing competition art"],
+["ভ্রমণ অফার","ঘুরে আসুন সুন্দর জায়গা","✈️","#039be5","#7b2ff7","","travel tour"],
+["হোটেল অফার","আরামদায়ক থাকা","🏨","#283593","#b8860b","","hotel offer"],
+["জিম ও ফিটনেস","শক্তিশালী হও","🏋️","#212121","#e8112d","","gym fitness"],
+["যোগ ব্যায়াম","মন ও শরীরের শান্তি","🧘","#7cb342","#33691e","","yoga meditation"],
+["সেলুন অফার","নতুন লুক, নতুন তুমি","💇","#4a148c","#ff4081","","salon beauty"],
+["ফ্যাশন সেল","নতুন কালেকশন এসেছে","👗","#ad1457","#f8bbd0","","fashion clothing sale"],
+["মোবাইল অফার","নতুন ফোন এসেছে","📲","#1565c0","#00e5ff","","mobile phone offer"],
+["কম্পিউটার কোর্স","শিখুন নতুন দক্ষতা","💻","#283593","#00acc1","","computer course"],
+["ইংরেজি কোর্স","সহজে ইংরেজি শিখুন","🔤","#ef6c00","#f9a825","","english course spoken"],
+["খালি পোস্টার","নিজের মতো সাজাও","⬜","#ffffff","#dddddd","","blank white"]];
+const T=RAW.map(r=>({title:r[0],sub:r[1],icon:r[2],c1:r[3],c2:r[4],badge:r[5],kw:r[6]}));
 function renderTemps(list){temps.innerHTML="";
 list.forEach(t=>{let d=document.createElement("div");d.className="card";
-d.style.background=`linear-gradient(160deg,${t[2]},${t[3]})`;
-d.innerHTML=t[0]+"<small>"+t[1]+"</small>";d.onclick=()=>template(t);temps.appendChild(d)});
+d.style.background=`linear-gradient(160deg,${t.c1},${t.c2})`;
+d.innerHTML=`<div class="ic">${t.icon}</div>${t.title}<small>${t.sub}</small>`;
+d.onclick=()=>template(t);temps.appendChild(d)});
 if(!list.length)temps.innerHTML="<p>কিছু পাওয়া যায় নাই, অন্য নামে খুঁজো</p>"}
 renderTemps(T);
-["সব","রক্তদান","ঈদ","স্কুল","বাংলাদেশ","জন্মদিন","খেলা","স্বাস্থ্য"].forEach(c=>{
+["সব","রক্তদান","ঈদ","জন্মদিন","লোগো","শিক্ষা","বাংলাদেশ","বিয়ে","খেলা","ব্যবসা"].forEach(c=>{
 let b=document.createElement("button");b.textContent=c;
 b.onclick=()=>{search.value=c=="সব"?"":c;doSearch()};chips.appendChild(b)});
 const ST=[["❤️","ভালোবাসা"],["⭐","তারা"],["🌙","চাঁদ"],["🩸","রক্ত"],["🌳","গাছ"],
-["🎓","শিক্ষা"],["🏆","জয়"],["🎉","উৎসব"],["🔥","আগুন"],["✅","ঠিক"],
-["⚠️","সতর্ক"],["📢","ঘোষণা"],["🤲","দোয়া"],["🇧🇩","বাংলাদেশ"],["🌸","ফুল"],
-["☀️","সূর্য"],["💧","পানি"],["🕊️","শান্তি"],["📚","বই"],["⚽","খেলা"]];
+["🎓","শিক্ষা"],["🏆","জয়"],["🎉","উৎসব"],["🔥","আগুন"],["✅","ঠিক"],["⚠️","সতর্ক"],
+["📢","ঘোষণা"],["🤲","দোয়া"],["🇧🇩","বাংলাদেশ"],["🌸","ফুল"],["☀️","সূর্য"],
+["💧","পানি"],["🕊️","শান্তি"],["📚","বই"],["⚽","খেলা"],["🎂","কেক"],["💍","আংটি"]];
 function renderSticks(list){sticks.innerHTML="";
 list.forEach(s=>{let d=document.createElement("div");d.className="card stick";
 d.innerHTML=s[0]+"<small>"+s[1]+"</small>";
 d.onclick=()=>{push();let e={type:"text",text:s[0],x:540,y:675,size:170,color:"#e8112d",font:"sans-serif",rot:0,op:1};
 els.push(e);sel=e;sync();draw()};sticks.appendChild(d)})}
 renderSticks(ST);
-async function searchPhotos(q){photos.innerHTML="";if(!q)return;
-msg.textContent="ছবি খুঁজতেছে...";
+async function searchPhotos(q){photos.innerHTML="";if(!q)return;msg.textContent="ছবি খুঁজতেছে...";
 try{let r=await fetch("https://api.openverse.org/v1/images/?q="+encodeURIComponent(q)+"&page_size=12");
 let j=await r.json();msg.textContent="";
 (j.results||[]).forEach(p=>{let d=document.createElement("div");d.className="card photo";
@@ -177,96 +217,44 @@ catch(e){msg.textContent="ছবি খোঁজা যায় নাই, ই�
 let timer;search.oninput=()=>{clearTimeout(timer);timer=setTimeout(doSearch,500)};
 function doSearch(){let q=search.value.trim().toLowerCase();show("home");
 homeTitle.textContent=q?`"${search.value}" এর ফলাফল`:"তোমার জন্য টেমপ্লেট";
-renderTemps(T.filter(t=>(t[0]+t[1]+t[4]).toLowerCase().includes(q)));
-renderSticks(ST.filter(s=>s[1].includes(q)||!q));
-searchPhotos(q)}
+renderTemps(T.filter(t=>(t.title+t.sub+t.kw).toLowerCase().includes(q)));
+renderSticks(ST.filter(s=>s[1].includes(q)||!q));searchPhotos(q)}
 function show(id){["home","elements","text","upload","bg"].forEach(s=>
-document.getElementById("sec-"+s).classList.toggle("hide",s!=id));
-scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("sec-"+s).classList.toggle("hide",s!=id));scrollTo({top:0,behavior:"smooth"})}
 ["#ffffff","#e8112d","#006a4e","#0077ff","#7b2ff7","#ff8c00","#111111","#ffd700","#ff00c8","#00c6ff"].forEach(c=>{
 let b=document.createElement("button");b.style.background=c;
 b.onclick=()=>{push();bg=[c,c];draw()};bgs.appendChild(b)});
 function push(){hist.push(JSON.stringify({bg,els:els.filter(e=>e.type!="img")}));if(hist.length>30)hist.shift()}
 function undo(){let h=hist.pop();if(!h)return;let s=JSON.parse(h);bg=s.bg;
 els=els.filter(e=>e.type=="img").concat(s.els);sel=null;draw()}
-function template(t){push();bg=[t[2],t[3]];els=[];sel=null;
-els.push({type:"text",text:t[0],x:540,y:540,size:112,color:t[2]=="#ffffff"?"#111111":"#ffffff",font:"sans-serif",rot:0,op:1});
-els.push({type:"text",text:t[1],x:540,y:680,size:48,color:t[2]=="#ffffff"?"#333333":"#ffffff",font:"sans-serif",rot:0,op:1});
-els.push({type:"text",text:"Red Crescent Youth Bogura",x:540,y:1245,size:42,color:"#ffffff",font:"sans-serif",rot:0,op:1});
-addLogo("rc",185,190,true);addLogo("bl",895,190,true);draw();
+function T_(text,y,size,color,font){return{type:"text",text,x:540,y,size,color,font:font||"sans-serif",rot:0,op:1}}
+function S_(shape,x,y,size,color,op){return{type:"shape",shape,x,y,size,color,rot:0,op:op==null?1:op}}
+function template(t){push();bg=[t.c1,t.c2];els=[];sel=null;
+let light=t.c1=="#ffffff",ink=light?"#16324f":"#ffffff";
+els.push(S_("ring",930,120,520,"#ffffff",.28));
+els.push(S_("ring",90,1230,460,"#ffffff",.22));
+els.push(S_("circle",120,330,90,"#ffffff",.35));
+els.push(S_("dots",880,430,220,"#ffffff",.55));
+els.push(S_("dots",200,1010,220,"#ffffff",.45));
+els.push(S_("wave",540,1350,1080,"#000000",.22));
+els.push(S_("circle",540,470,390,"#ffffff",.96));
+els.push(T_(t.icon,470,240,"#111111"));
+if(t.badge){els.push(S_("pill",540,735,430,"#ffd700",1));
+els.push(T_(t.badge,735,46,"#5c2e00"))}
+let words=t.title.split(" "),lines=[],cur="";
+words.forEach(w=>{if((cur+" "+w).trim().length>16){lines.push(cur.trim());cur=w}else cur+=" "+w});
+lines.push(cur.trim());
+els.push(T_(lines.join("\n"),t.badge?900:840,lines.length>1?86:104,ink));
+els.push(S_("line",540,t.badge?1035:975,300,"#ffd700",1));
+els.push(T_(t.sub,1095,50,ink));
+els.push(S_("rect",540,1292,1080,"#000000",.35));
+els.push(T_("Red Crescent Youth Bogura  •  BIAM Laboratory School and College",1292,36,"#ffffff"));
+addLogo("rc",150,160,true);addLogo("bl",930,160,true);draw();
 document.getElementById("stage").scrollIntoView({behavior:"smooth"})}
-function addText(t,s){push();let e={type:"text",text:t,x:540,y:675,size:s,color:col.value,font:font.value,rot:0,op:1};
+function addText(t,s){push();let e=T_(t,675,s,col.value,font.value);
 els.push(e);sel=e;sync();draw()}
-function addShape(k){push();let e={type:"shape",shape:k,x:540,y:675,size:240,color:col.value,rot:0,op:1};
+function addShape(k){push();let e=S_(k,540,675,280,col.value);
 els.push(e);sel=e;sync();draw()}
 function addLogo(k,px=540,py=320,quiet){if(!quiet)push();
 let im=logoImgs[k];if(!im){alert("লোগো এখনো আসতেছে, একটু পরে আবার চাপ দাও");return}
-let e={type:"img",img:im,x:px,y:py,size:250,rot:0,op:1};els.push(e);if(!quiet)sel=e;sync();draw()}
-function importImg(ev){let f=ev.target.files[0];if(!f)return;push();
-let im=new Image();im.onload=()=>{let e={type:"img",img:im,x:540,y:675,size:720,rot:0,op:1};
-els.push(e);sel=e;sync();draw()};im.src=URL.createObjectURL(f)}
-function draw(){let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,bg[0]);g.addColorStop(1,bg[1]);
-x.fillStyle=g;x.fillRect(0,0,1080,1350);
-els.forEach(e=>{x.save();x.globalAlpha=e.op==null?1:e.op;
-x.translate(e.x,e.y);x.rotate((e.rot||0)*Math.PI/180);
-if(e.type=="text"){x.font="bold "+e.size+"px "+e.font;x.textAlign="center";x.textBaseline="middle";
-x.fillStyle=e.color;e.text.split("\n").forEach((l,i)=>x.fillText(l,0,i*e.size*1.15))}
-else if(e.type=="shape"){x.fillStyle=e.color;
-if(e.shape=="circle"){x.beginPath();x.arc(0,0,e.size/2,0,7);x.fill()}
-else if(e.shape=="line")x.fillRect(-e.size/2,-8,e.size,16);
-else x.fillRect(-e.size/2,-e.size/2,e.size,e.size)}
-else{let r=e.img.width/e.img.height,w=e.size,h=w/r;
-x.save();x.beginPath();x.arc(0,0,Math.min(w,h)/2,0,7);x.clip();
-x.drawImage(e.img,-w/2,-h/2,w,h);x.restore()}
-x.restore();
-if(e===sel){x.strokeStyle="#00c6ff";x.lineWidth=5;x.setLineDash([16,10]);
-x.strokeRect(e.x-e.size/2-14,e.y-e.size/2-14,e.size+28,e.size+28);x.setLineDash([])}})}
-function pos(ev){let r=cv.getBoundingClientRect();
-return{x:(ev.clientX-r.left)*1080/r.width,y:(ev.clientY-r.top)*1350/r.height}}
-cv.onpointerdown=ev=>{let p=pos(ev);sel=null;
-for(let i=els.length-1;i>=0;i--){let e=els[i];
-if(Math.abs(p.x-e.x)<e.size/2+30&&Math.abs(p.y-e.y)<e.size/2+30){
-sel=e;drag={dx:p.x-e.x,dy:p.y-e.y};break}}sync();draw()};
-cv.onpointermove=ev=>{if(!drag||!sel)return;let p=pos(ev);
-sel.x=p.x-drag.dx;sel.y=p.y-drag.dy;draw()};
-onpointerup=()=>drag=null;
-function sync(){if(!sel)return;txt.value=sel.text||"";size.value=sel.size;
-rot.value=sel.rot||0;op.value=(sel.op==null?1:sel.op)*100;
-if(sel.color)col.value=sel.color;if(sel.font)font.value=sel.font}
-txt.oninput=()=>{if(sel&&sel.type=="text"){sel.text=txt.value;draw()}};
-col.oninput=()=>{if(sel){sel.color=col.value;draw()}};
-size.oninput=()=>{if(sel){sel.size=+size.value;draw()}};
-rot.oninput=()=>{if(sel){sel.rot=+rot.value;draw()}};
-op.oninput=()=>{if(sel){sel.op=op.value/100;draw()}};
-font.onchange=()=>{if(sel){sel.font=font.value;draw()}};
-function del(){push();els=els.filter(e=>e!==sel);sel=null;draw()}
-function dup(){if(!sel)return;push();let e={...sel,x:sel.x+50,y:sel.y+50};
-els.push(e);sel=e;draw()}
-function layer(d){let i=els.indexOf(sel),j=i+d;if(j<0||j>=els.length)return;
-[els[i],els[j]]=[els[j],els[i]];draw()}
-function download(){sel=null;draw();let a=document.createElement("a");
-a.download="BLSCRCY-Poster.png";a.href=cv.toDataURL("image/png");a.click()}
-function save(){localStorage.setItem("blscrcy",JSON.stringify({bg,
-els:els.filter(e=>e.type!="img")}));alert("সেভ হইছে ✅")}
-function signin(w){let n=prompt(w+" দিয়ে সাইন ইন\nতোমার নাম লেখো:");if(!n)return;
-localStorage.setItem("user",n);user.textContent="👤 "+n;
-alert("স্বাগতম "+n+" ✅\nআসল Google/Facebook লগইন পরের ধাপে যোগ হবে")}
-if(localStorage.user)user.textContent="👤 "+localStorage.user;
-async function makeVideo(ev){let fs=[...ev.target.files];if(!fs.length)return;
-vmsg.textContent="ভিডিও বানাইতেছে...";
-let imgs=await Promise.all(fs.map(f=>new Promise(r=>{
-let im=new Image();im.onload=()=>r(im);im.src=URL.createObjectURL(f)})));
-let c=document.createElement("canvas");c.width=720;c.height=1280;let g=c.getContext("2d");
-let rec=new MediaRecorder(c.captureStream(30),{mimeType:"video/webm"}),ch=[];
-rec.ondataavailable=e=>ch.push(e.data);
-rec.onstop=()=>{let a=document.createElement("a");a.download="BLSCRCY-Video.webm";
-a.href=URL.createObjectURL(new Blob(ch,{type:"video/webm"}));a.click();vmsg.textContent="হইছে ✅"};
-rec.start();
-for(let im of imgs)for(let f=0;f<75;f++){g.fillStyle="#000";g.fillRect(0,0,720,1280);
-let s=Math.max(720/im.width,1280/im.height)*(1+f/600);
-g.drawImage(im,(720-im.width*s)/2,(1280-im.height*s)/2,im.width*s,im.height*s);
-g.fillStyle="#fff";g.font="bold 34px sans-serif";g.textAlign="center";
-g.fillText("BLSCRCY STUDIOS",360,1220);await new Promise(r=>setTimeout(r,33))}
-rec.stop()}
-template(T[0]);
-</script></body></html>
+let e={type:"img",logo:k,img:im,x:px,y:py,size:23
