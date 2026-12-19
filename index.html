@@ -6,8 +6,8 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#f2f3f7;color:#111;padding-bottom:86px}
 #intro{position:fixed;inset:0;background:radial-gradient(circle,#3a0d12,#000 72%);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;animation:out 1s ease 7s forwards}
-.logos{display:flex;gap:16px}.logos canvas{width:128px;height:128px;border-radius:50%;background:#fff;box-shadow:0 0 35px #ff2233;animation:come 1.6s both}
-.logos canvas:last-child{animation-delay:1.2s;box-shadow:0 0 35px #2277ff}
+.logos{display:flex;gap:16px}.logos img{width:130px;height:130px;border-radius:50%;background:#fff;box-shadow:0 0 35px #ff2233;animation:come 1.6s both}
+.logos img:last-child{animation-delay:1.2s;box-shadow:0 0 35px #2277ff}
 #intro h1{margin-top:22px;font-size:26px;opacity:0;animation:up 1.4s ease 2.4s both}
 #intro h2{color:#ff5566;font-size:18px;margin-top:8px;opacity:0;animation:up 1.4s ease 3.2s both}
 #intro p{color:#ccc;margin-top:18px;line-height:1.6;opacity:0;animation:up 1.6s ease 4.2s both}
@@ -15,10 +15,10 @@ body{background:#f2f3f7;color:#111;padding-bottom:86px}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes out{to{opacity:0;visibility:hidden}}
 header{background:linear-gradient(90deg,#7b2ff7,#00c6ff);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:19px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top b{font-size:18px}
 .sign{display:flex;gap:7px;align-items:center}
-.sign button{border:none;background:#fff;border-radius:22px;padding:7px 13px;font-weight:bold;display:flex;align-items:center;gap:7px;cursor:pointer}
+.sign button{border:none;background:#fff;border-radius:22px;padding:7px 12px;font-weight:bold;display:flex;align-items:center;gap:6px}
 .sign svg{width:19px;height:19px}
 #search{width:100%;margin-top:12px;padding:14px 16px;border:none;border-radius:14px;font-size:16px;outline:none}
 .chips{display:flex;gap:8px;overflow:auto;padding:12px 16px}
@@ -27,8 +27,7 @@ main{padding:0 16px;max-width:1100px;margin:auto}h3{margin:16px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
 .card{height:176px;border-radius:16px;padding:13px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;font-weight:bold;cursor:pointer;box-shadow:0 4px 14px #0002;position:relative;overflow:hidden}
 .card:before{content:"";position:absolute;width:150px;height:150px;border:22px solid #ffffff2e;border-radius:50%;right:-55px;top:-55px}
-.card .ic{font-size:46px;margin-bottom:auto}
-.card small{font-weight:normal;opacity:.92}
+.card .ic{font-size:46px;margin-bottom:auto}.card small{font-weight:normal;opacity:.92}
 .photo{padding:0}.photo:before{display:none}.photo img{width:100%;height:100%;object-fit:cover}
 .stick{background:#fff;color:#111;align-items:center;justify-content:center;font-size:52px;height:104px}
 .stick:before{display:none}.stick small{font-size:13px;margin-top:6px}
@@ -47,8 +46,8 @@ nav button{background:none;border:none;font-size:11px;display:flex;flex-directio
 nav span{font-size:21px}.hide{display:none}#msg{color:#555;margin:8px 0}
 </style></head><body>
 <div id="intro" onclick="this.remove()">
-<div class="logos"><canvas id="rcIntro" width="500" height="500"></canvas>
-<canvas id="blIntro" width="500" height="500"></canvas></div>
+<div class="logos"><img id="rcIntro" alt="Red Crescent">
+<img id="blIntro" alt="BLSC"></div>
 <h1>BIAM Laboratory School and College</h1><h2>Red Crescent Youth Bogura</h2>
 <p>Made by a member of Red Crescent<br>and a student of BIAM Laboratory School<br>and College Bogura</p></div>
 <header><div class="top"><b>BLSCRCY STUDIOS</b>
@@ -56,7 +55,7 @@ nav span{font-size:21px}.hide{display:none}#msg{color:#555;margin:8px 0}
 <button onclick="signin('Google')"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Google</button>
 <button onclick="signin('Facebook')"><svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook</button>
 </div></div>
-<input id="search" placeholder="🔍 পোস্টার খুঁজো... রক্তদান, ঈদ, birthday, logo, education">
+<input id="search" placeholder="🔍 পোস্টার খুঁজো... রক্তদান, ঈদ, birthday, logo">
 </header><div class="chips" id="chips"></div>
 <main>
 <section id="sec-home"><h3 id="homeTitle">তোমার জন্য টেমপ্লেট</h3><p id="msg"></p>
@@ -101,60 +100,48 @@ nav span{font-size:21px}.hide{display:none}#msg{color:#555;margin:8px 0}
 <button onclick="show('upload')"><span>⬆</span>আপলোড</button>
 <button onclick="show('bg')"><span>🖌</span>ব্যাকগ্রাউন্ড</button></nav>
 <script>
-function ringText(g,text,r,start,end,size,color){
-g.fillStyle=color;g.font="bold "+size+"px sans-serif";
-g.textAlign="center";g.textBaseline="middle";
-for(let i=0;i<text.length;i++){let a=start+(end-start)*(i/(text.length-1));
-g.save();g.translate(250+Math.cos(a)*r,250+Math.sin(a)*r);
-g.rotate(a+Math.PI/2);g.fillText(text[i],0,0);g.restore()}}
-function drawRC(c){let g=c.getContext("2d");
-g.fillStyle="#fff";g.fillRect(0,0,500,500);
-g.fillStyle="#007642";g.beginPath();g.arc(250,250,246,0,7);g.fill();
-g.fillStyle="#fff";g.beginPath();g.arc(250,250,178,0,7);g.fill();
-ringText(g,"BANGLADESH RED CRESCENT SOCIETY",212,-Math.PI*0.92,-Math.PI*0.08,30,"#fff");
-g.fillStyle="#fff";g.font="bold 34px sans-serif";g.textAlign="center";
-g.fillText("BDRCS",250,458);
-g.beginPath();g.arc(118,442,13,0,7);g.arc(382,442,13,0,7);g.fill();
-g.fillStyle="#ce181e";g.beginPath();g.arc(228,250,128,0,7);g.fill();
-g.fillStyle="#fff";g.beginPath();g.arc(282,250,108,0,7);g.fill();return c}
-function drawBL(c){let g=c.getContext("2d");
-g.fillStyle="#fff";g.fillRect(0,0,500,500);
-g.fillStyle="#1d3f9e";g.beginPath();g.arc(250,238,232,0,7);g.fill();
-g.fillStyle="#fff";g.beginPath();g.arc(250,238,168,0,7);g.fill();
-g.save();g.translate(0,-12);
-ringText(g,"BIAM LABORATORY SCHOOL & COLLEGE, BOGURA",200,-Math.PI*0.95,-Math.PI*0.05,25,"#fff");
-g.restore();
-g.strokeStyle="#1d3f9e";g.lineWidth=7;g.fillStyle="#fff";
-g.beginPath();g.moveTo(250,150);g.quadraticCurveTo(185,118,128,138);
-g.lineTo(128,262);g.quadraticCurveTo(185,242,250,274);
-g.quadraticCurveTo(315,242,372,262);g.lineTo(372,138);
-g.quadraticCurveTo(315,118,250,150);g.closePath();g.fill();g.stroke();
-g.beginPath();g.moveTo(250,150);g.lineTo(250,274);g.stroke();
-g.lineWidth=4;for(let i=0;i<4;i++){let y=168+i*24;
-g.beginPath();g.moveTo(148,y);g.quadraticCurveTo(198,y-14,232,y+2);g.stroke();
-g.beginPath();g.moveTo(352,y);g.quadraticCurveTo(302,y-14,268,y+2);g.stroke()}
-g.fillStyle="#1d3f9e";g.font="italic 19px serif";g.textAlign="center";
-g.fillText("The toughest task of a human",250,312);
-g.fillText("is to humanise",250,338);
-g.fillStyle="#fff";g.strokeStyle="#1d3f9e";g.lineWidth=6;
-g.beginPath();g.moveTo(58,392);g.lineTo(442,392);g.lineTo(408,452);
-g.lineTo(442,486);g.lineTo(58,486);g.lineTo(92,452);g.lineTo(58,392);
-g.closePath();g.fill();g.stroke();
-g.fillStyle="#1d3f9e";g.font="bold 62px serif";g.fillText("B L S C",250,452);
-return c}
-let rcCanvas=drawRC(document.createElement("canvas"));
-rcCanvas.width=rcCanvas.height=500;drawRC(rcCanvas);
-let blCanvas=drawBL(document.createElement("canvas"));
-blCanvas.width=blCanvas.height=500;drawBL(blCanvas);
-drawRC(document.getElementById("rcIntro"));
-drawBL(document.getElementById("blIntro"));
-let logoImgs={rc:rcCanvas,bl:blCanvas};
+const RC_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<rect width="500" height="500" fill="white"/>
+<circle cx="250" cy="250" r="246" fill="#007642"/>
+<circle cx="250" cy="250" r="178" fill="white"/>
+<defs><path id="a" d="M38,250 A212,212 0 0 1 462,250"/></defs>
+<text font-family="sans-serif" font-size="31" font-weight="bold" fill="white" letter-spacing="2">
+<textPath href="#a" startOffset="50%" text-anchor="middle">BANGLADESH RED CRESCENT SOCIETY</textPath></text>
+<circle cx="112" cy="440" r="13" fill="white"/><circle cx="388" cy="440" r="13" fill="white"/>
+<text x="250" y="456" font-family="sans-serif" font-size="36" font-weight="bold" fill="white" text-anchor="middle">BDRCS</text>
+<path fill="#ce181e" fill-rule="evenodd" d="M228,122 a128,128 0 1,0 0,256 a128,128 0 1,0 0,-256 M282,142 a108,108 0 1,0 0,216 a108,108 0 1,0 0,-216"/>
+</svg>`;
+const BL_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<rect width="500" height="500" fill="white"/>
+<circle cx="250" cy="238" r="232" fill="#1d3f9e"/>
+<circle cx="250" cy="238" r="168" fill="white"/>
+<defs><path id="b" d="M50,238 A200,200 0 0 1 450,238"/></defs>
+<text font-family="sans-serif" font-size="25" font-weight="bold" fill="white">
+<textPath href="#b" startOffset="50%" text-anchor="middle">BIAM LABORATORY SCHOOL &amp; COLLEGE, BOGURA</textPath></text>
+<path d="M250,150 Q185,118 128,138 L128,262 Q185,242 250,274 Q315,242 372,262 L372,138 Q315,118 250,150 Z" fill="white" stroke="#1d3f9e" stroke-width="7"/>
+<path d="M250,150 L250,274" stroke="#1d3f9e" stroke-width="6"/>
+<g stroke="#1d3f9e" stroke-width="4" fill="none">
+<path d="M148,172 Q198,158 232,174"/><path d="M148,198 Q198,184 232,200"/>
+<path d="M148,224 Q198,210 232,226"/><path d="M352,172 Q302,158 268,174"/>
+<path d="M352,198 Q302,184 268,200"/><path d="M352,224 Q302,210 268,226"/></g>
+<text x="250" y="314" font-family="serif" font-style="italic" font-size="20" fill="#1d3f9e" text-anchor="middle">The toughest task of a human</text>
+<text x="250" y="340" font-family="serif" font-style="italic" font-size="20" fill="#1d3f9e" text-anchor="middle">is to humanise</text>
+<path d="M58,392 L442,392 L408,452 L442,486 L58,486 L92,452 Z" fill="white" stroke="#1d3f9e" stroke-width="6"/>
+<text x="250" y="458" font-family="serif" font-size="62" font-weight="bold" fill="#1d3f9e" text-anchor="middle">B L S C</text>
+</svg>`;
+const RC_SRC="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(RC_SVG);
+const BL_SRC="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(BL_SVG);
+document.getElementById("rcIntro").src=RC_SRC;
+document.getElementById("blIntro").src=BL_SRC;
+let logoImgs={};
+[["rc",RC_SRC],["bl",BL_SRC]].forEach(pair=>{
+let im=new Image();im.onload=()=>{logoImgs[pair[0]]=im;draw()};im.src=pair[1]});
 let cv=document.getElementById("cv"),x=cv.getContext("2d");
 let els=[],sel=null,bg=["#1246a0","#00c6ff"],drag=null,hist=[];
 const RAW=[
 ["আন্তর্জাতিক শিক্ষা দিবস","শিক্ষাই আলো, শিক্ষাই শক্তি","🎓","#1246a0","#00c6ff","24 জানুয়ারি","education day school"],
 ["রক্তদান কর্মসূচি","রক্ত দিন, জীবন বাঁচান","🩸","#e8112d","#7a0013","আজই আসুন","blood donation"],
-["বৃক্ষরোপণ","গাছ লাগান, পরিবেশ বাঁচান","🌳","#00a651","#004d26","সবুজ বাংলাদেশ","tree plant environment"],
+["বৃক্ষরোপণ","গাছ লাগান, পরিবেশ বাঁচান","🌳","#00a651","#004d26","সবুজ বাংলাদেশ","tree plant"],
 ["বিশ্ব পরিবেশ দিবস","প্রকৃতিকে ভালোবাসুন","🌍","#009688","#004d40","৫ জুন","environment day"],
 ["বিশ্ব পানি দিবস","পানি বাঁচান, জীবন বাঁচান","💧","#0288d1","#01579b","২২ মার্চ","water day"],
 ["বিশ্ব স্বাস্থ্য দিবস","সুস্থ থাকো, ভালো থাকো","🏥","#00b4db","#0083b0","৭ এপ্রিল","health day"],
@@ -164,61 +151,61 @@ const RAW=[
 ["মা দিবস","মায়ের ভালোবাসা","💐","#f06292","#ad1457","","mother day"],
 ["বাবা দিবস","বাবা মানেই ভরসা","👨","#3949ab","#1a237e","","father day"],
 ["ভালোবাসা দিবস","ভালোবাসায় ভরে উঠুক","❤️","#e91e63","#880e4f","১৪ ফেব্রুয়ারি","valentine love"],
-["ঈদ মোবারক","সবার জন্য শুভেচ্ছা","🌙","#00b894","#00594a","","eid mubarak islamic"],
+["ঈদ মোবারক","সবার জন্য শুভেচ্ছা","🌙","#00b894","#00594a","","eid mubarak"],
 ["রমজান মোবারক","সংযম ও ইবাদতের মাস","🕌","#00695c","#00332e","","ramadan"],
-["পূজার শুভেচ্ছা","শারদীয় শুভেচ্ছা","🪔","#fb8c00","#bf360c","","puja durga"],
+["পূজার শুভেচ্ছা","শারদীয় শুভেচ্ছা","🪔","#fb8c00","#bf360c","","puja"],
 ["বড়দিন","Merry Christmas","🎄","#c62828","#1b5e20","২৫ ডিসেম্বর","christmas"],
 ["নববর্ষ","শুভ নববর্ষ","🎆","#7b2ff7","#2b0057","১ জানুয়ারি","new year"],
-["পহেলা বৈশাখ","এসো হে বৈশাখ","🎏","#d32f2f","#f9a825","১৪ এপ্রিল","pohela boishakh"],
-["২১ ফেব্রুয়ারি","শহীদদের প্রতি শ্রদ্ধা","🌺","#111111","#e8112d","ভাষা দিবস","language martyrs"],
-["২৬ মার্চ","স্বাধীনতা দিবস","🇧🇩","#006a4e","#f42a41","","independence bangladesh"],
-["১৬ ডিসেম্বর","বিজয় দিবস","🏆","#f42a41","#006a4e","","victory bangladesh"],
-["শুভ জন্মদিন","অনেক অনেক শুভেচ্ছা","🎂","#ff8c00","#ff00c8","","birthday cake party"],
+["পহেলা বৈশাখ","এসো হে বৈশাখ","🎏","#d32f2f","#f9a825","১৪ এপ্রিল","boishakh"],
+["২১ ফেব্রুয়ারি","শহীদদের প্রতি শ্রদ্ধা","🌺","#111111","#e8112d","ভাষা দিবস","language"],
+["২৬ মার্চ","স্বাধীনতা দিবস","🇧🇩","#006a4e","#f42a41","","independence"],
+["১৬ ডিসেম্বর","বিজয় দিবস","🏆","#f42a41","#006a4e","","victory"],
+["শুভ জন্মদিন","অনেক অনেক শুভেচ্ছা","🎂","#ff8c00","#ff00c8","","birthday cake"],
 ["জন্মদিনের দাওয়াত","আসতে ভুলো না","🎈","#00c6ff","#7b2ff7","তারিখ লেখো","birthday invitation"],
-["শুভ বিবাহ","দুটি মনের মিলন","💍","#b8860b","#5c2e00","","wedding marriage"],
+["শুভ বিবাহ","দুটি মনের মিলন","💍","#b8860b","#5c2e00","","wedding"],
 ["বিয়ের দাওয়াত","আপনি আমন্ত্রিত","💌","#ad1457","#4a0030","তারিখ লেখো","wedding invitation"],
-["ভর্তি চলছে","BIAM Laboratory School and College","🏫","#1246a0","#7b2ff7","সীমিত আসন","admission school college"],
-["পরীক্ষার শুভেচ্ছা","ভালো করে পরীক্ষা দাও","✏️","#00897b","#004d40","","exam good luck"],
-["ফলাফল প্রকাশ","অভিনন্দন সবাইকে","🎉","#f9a825","#e65100","","result congratulations"],
-["ক্রিকেট টুর্নামেন্ট","খেলা হবে","🏏","#0aa64a","#063d1e","মাঠে দেখা হবে","cricket sports tournament"],
-["ফুটবল ম্যাচ","গোলের উৎসব","⚽","#1565c0","#0d2a54","","football match"],
-["লোগো ডিজাইন","তোমার ব্র্যান্ডের নাম","◆","#232526","#414345","","logo brand design"],
-["কফি শপ লোগো","স্বাদে অতুলনীয়","☕","#6d4c41","#3e2723","","coffee logo cafe"],
-["রেস্টুরেন্ট","আজকের স্পেশাল মেনু","🍔","#e65100","#bf360c","৫০% ছাড়","restaurant food sale"],
-["ব্যবসার অফার","বিশাল ছাড় চলছে","🛍️","#d81b60","#6a0030","শুধু আজ","sale business offer"],
+["ভর্তি চলছে","BIAM Laboratory School and College","🏫","#1246a0","#7b2ff7","সীমিত আসন","admission school"],
+["পরীক্ষার শুভেচ্ছা","ভালো করে পরীক্ষা দাও","✏️","#00897b","#004d40","","exam"],
+["ফলাফল প্রকাশ","অভিনন্দন সবাইকে","🎉","#f9a825","#e65100","","result"],
+["ক্রিকেট টুর্নামেন্ট","খেলা হবে","🏏","#0aa64a","#063d1e","মাঠে দেখা হবে","cricket"],
+["ফুটবল ম্যাচ","গোলের উৎসব","⚽","#1565c0","#0d2a54","","football"],
+["লোগো ডিজাইন","তোমার ব্র্যান্ডের নাম","◆","#232526","#414345","","logo brand"],
+["কফি শপ লোগো","স্বাদে অতুলনীয়","☕","#6d4c41","#3e2723","","coffee logo"],
+["রেস্টুরেন্ট","আজকের স্পেশাল মেনু","🍔","#e65100","#bf360c","৫০% ছাড়","restaurant food"],
+["ব্যবসার অফার","বিশাল ছাড় চলছে","🛍️","#d81b60","#6a0030","শুধু আজ","sale business"],
 ["অনলাইন শপ","ঘরে বসে অর্ডার করুন","📱","#5e35b1","#00acc1","","online shop"],
-["চাকরির বিজ্ঞপ্তি","যোগ্য প্রার্থী আবেদন করুন","💼","#37474f","#102027","শেষ তারিখ লেখো","job vacancy"],
-["সচেতনতা","সচেতন হোন, নিরাপদ থাকুন","📢","#0077ff","#002b66","","awareness safety"],
-["ডেঙ্গু সতর্কতা","মশা থেকে বাঁচুন","🦟","#c0ca33","#558b2f","","dengue mosquito"],
-["বন্যা সতর্কতা","নিরাপদ জায়গায় যান","🌊","#37474f","#102027","","flood warning"],
+["চাকরির বিজ্ঞপ্তি","যোগ্য প্রার্থী আবেদন করুন","💼","#37474f","#102027","শেষ তারিখ লেখো","job"],
+["সচেতনতা","সচেতন হোন, নিরাপদ থাকুন","📢","#0077ff","#002b66","","awareness"],
+["ডেঙ্গু সতর্কতা","মশা থেকে বাঁচুন","🦟","#c0ca33","#558b2f","","dengue"],
+["বন্যা সতর্কতা","নিরাপদ জায়গায় যান","🌊","#37474f","#102027","","flood"],
 ["আগুন থেকে সাবধান","সতর্ক থাকুন","🔥","#e64a19","#7f1d00","","fire safety"],
-["প্রাথমিক চিকিৎসা","প্রশিক্ষণে যোগ দিন","⛑️","#e8112d","#7a0013","","first aid training"],
-["স্বেচ্ছাসেবক ডাক","মানবতার সেবায় এগিয়ে আসুন","🤲","#006a4e","#003d2b","","volunteer red crescent"],
-["শীতবস্ত্র বিতরণ","উষ্ণতা ছড়িয়ে দিন","🧣","#0277bd","#4fc3f7","","winter clothes donation"],
-["ইফতার বিতরণ","সবার সাথে ভাগ করে নিন","🍽️","#00897b","#00594a","","iftar donation"],
-["কুরবানির ঈদ","ত্যাগের মহিমা","🐄","#2e7d32","#1b5e20","","eid ul adha qurbani"],
+["প্রাথমিক চিকিৎসা","প্রশিক্ষণে যোগ দিন","⛑️","#e8112d","#7a0013","","first aid"],
+["স্বেচ্ছাসেবক ডাক","মানবতার সেবায় এগিয়ে আসুন","🤲","#006a4e","#003d2b","","volunteer"],
+["শীতবস্ত্র বিতরণ","উষ্ণতা ছড়িয়ে দিন","🧣","#0277bd","#4fc3f7","","winter donation"],
+["ইফতার বিতরণ","সবার সাথে ভাগ করে নিন","🍽️","#00897b","#00594a","","iftar"],
+["কুরবানির ঈদ","ত্যাগের মহিমা","🐄","#2e7d32","#1b5e20","","qurbani eid"],
 ["হজ মোবারক","আল্লাহ কবুল করুন","🕋","#263238","#b8860b","","hajj"],
-["সাংস্কৃতিক অনুষ্ঠান","গান, নাচ আর কবিতা","🎤","#8e24aa","#ff4081","তারিখ লেখো","cultural program music"],
+["সাংস্কৃতিক অনুষ্ঠান","গান, নাচ আর কবিতা","🎤","#8e24aa","#ff4081","তারিখ লেখো","cultural music"],
 ["বিজ্ঞান মেলা","নতুন আবিষ্কারের খোঁজে","🔬","#006064","#00bfa5","","science fair"],
 ["বই মেলা","বই পড়ুন, জ্ঞান বাড়ান","📖","#6a1b9a","#311b92","","book fair"],
-["ছবি আঁকা প্রতিযোগিতা","রঙে রঙে মন","🎨","#fb8c00","#d81b60","","drawing competition art"],
-["ভ্রমণ অফার","ঘুরে আসুন সুন্দর জায়গা","✈️","#039be5","#7b2ff7","","travel tour"],
-["হোটেল অফার","আরামদায়ক থাকা","🏨","#283593","#b8860b","","hotel offer"],
+["ছবি আঁকা প্রতিযোগিতা","রঙে রঙে মন","🎨","#fb8c00","#d81b60","","drawing art"],
+["ভ্রমণ অফার","ঘুরে আসুন সুন্দর জায়গা","✈️","#039be5","#7b2ff7","","travel"],
+["হোটেল অফার","আরামদায়ক থাকা","🏨","#283593","#b8860b","","hotel"],
 ["জিম ও ফিটনেস","শক্তিশালী হও","🏋️","#212121","#e8112d","","gym fitness"],
-["যোগ ব্যায়াম","মন ও শরীরের শান্তি","🧘","#7cb342","#33691e","","yoga meditation"],
+["যোগ ব্যায়াম","মন ও শরীরের শান্তি","🧘","#7cb342","#33691e","","yoga"],
 ["সেলুন অফার","নতুন লুক, নতুন তুমি","💇","#4a148c","#ff4081","","salon beauty"],
-["ফ্যাশন সেল","নতুন কালেকশন এসেছে","👗","#ad1457","#880e4f","","fashion clothing sale"],
-["মোবাইল অফার","নতুন ফোন এসেছে","📲","#1565c0","#00acc1","","mobile phone offer"],
+["ফ্যাশন সেল","নতুন কালেকশন এসেছে","👗","#ad1457","#880e4f","","fashion sale"],
+["মোবাইল অফার","নতুন ফোন এসেছে","📲","#1565c0","#00acc1","","mobile offer"],
 ["কম্পিউটার কোর্স","শিখুন নতুন দক্ষতা","💻","#283593","#00acc1","","computer course"],
-["ইংরেজি কোর্স","সহজে ইংরেজি শিখুন","🔤","#ef6c00","#bf360c","","english course spoken"],
-["খালি পোস্টার","নিজের মতো সাজাও","⬜","#ffffff","#dddddd","","blank white"]];
+["ইংরেজি কোর্স","সহজে ইংরেজি শিখুন","🔤","#ef6c00","#bf360c","","english course"],
+["খালি পোস্টার","নিজের মতো সাজাও","⬜","#ffffff","#dddddd","","blank"]];
 const T=RAW.map(r=>({title:r[0],sub:r[1],icon:r[2],c1:r[3],c2:r[4],badge:r[5],kw:r[6]}));
 function renderTemps(list){temps.innerHTML="";
 list.forEach(t=>{let d=document.createElement("div");d.className="card";
 d.style.background=`linear-gradient(160deg,${t.c1},${t.c2})`;
 d.innerHTML=`<div class="ic">${t.icon}</div>${t.title}<small>${t.sub}</small>`;
 d.onclick=()=>template(t);temps.appendChild(d)});
-if(!list.length)temps.innerHTML="<p>কিছু পাওয়া যায় নাই, অন্য নামে খুঁজো</p>"}
+if(!list.length)temps.innerHTML="<p>কিছু পাওয়া যায় নাই</p>"}
 renderTemps(T);
 ["সব","রক্তদান","ঈদ","জন্মদিন","লোগো","শিক্ষা","বাংলাদেশ","বিয়ে","খেলা","ব্যবসা"].forEach(c=>{
 let b=document.createElement("button");b.textContent=c;
@@ -240,10 +227,9 @@ let j=await r.json();msg.textContent="";
 d.innerHTML=`<img src="${p.thumbnail||p.url}">`;
 d.onclick=()=>{let im=new Image();im.crossOrigin="anonymous";
 im.onload=()=>{push();let e={type:"img",img:im,x:540,y:675,size:760,rot:0,op:1};
-els.push(e);sel=e;sync();draw()};im.src=p.url};
-photos.appendChild(d)});
-if(!photos.children.length)msg.textContent="ছবি পাওয়া যায় নাই, ইংরেজিতে খুঁজে দেখো"}
-catch(e){msg.textContent="ছবি খোঁজা যায় নাই, ইন্টারনেট দেখো"}}
+els.push(e);sel=e;sync();draw()};im.src=p.url};photos.appendChild(d)});
+if(!photos.children.length)msg.textContent="ছবি পাওয়া যায় নাই, ইংরেজিতে খুঁজো"}
+catch(e){msg.textContent="ছবি খোঁজা যায় নাই"}}
 let timer;search.oninput=()=>{clearTimeout(timer);timer=setTimeout(doSearch,500)};
 function doSearch(){let q=search.value.trim().toLowerCase();show("home");
 homeTitle.textContent=q?`"${search.value}" এর ফলাফল`:"তোমার জন্য টেমপ্লেট";
@@ -255,4 +241,8 @@ document.getElementById("sec-"+s).classList.toggle("hide",s!=id));scrollTo({top:
 let b=document.createElement("button");b.style.background=c;
 b.onclick=()=>{push();bg=[c,c];draw()};bgs.appendChild(b)});
 function push(){hist.push(JSON.stringify({bg,els:els.filter(e=>e.type!="img")}));if(hist.length>30)hist.shift()}
-func
+function undo(){let h=hist.pop();if(!h)return;let s=JSON.parse(h);bg=s.bg;
+els=els.filter(e=>e.type=="img").concat(s.els);sel=null;draw()}
+function T_(text,y,size,color){return{type:"text",text,x:540,y,size,color,font:"sans-serif",rot:0,op:1}}
+function S_(shape,x,y,size,color,op){return{type:"shape",shape,x,y,size,color,rot:0,op:op==null?1:op}}
+function template(t){push
