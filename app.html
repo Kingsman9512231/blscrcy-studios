@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLSCRCY</title>
+<style>
+body{font-family:sans-serif;background:#f0f2f5;margin:0}
+#intro{position:fixed;inset:0;background:radial-gradient(circle,#3a0d12,#000 72%);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;animation:out 1s ease 4s forwards}
+.logos{display:flex;gap:16px}.logo{width:110px;height:110px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:58px;box-shadow:0 0 35px #ff2233;overflow:hidden}
+.logo:last-child{box-shadow:0 0 35px #2277ff}.logo img{width:100%;height:100%;object-fit:cover}
+#intro h1{font-size:24px;margin:20px 0 6px}#intro h2{color:#ff5566;font-size:18px;margin:0}#intro p{color:#ccc;line-height:1.6}
+@keyframes out{to{opacity:0;visibility:hidden}}
+.top{background:#1877f2;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:5}
+.top b{font-size:22px}.top div{font-size:13px}
+.box{background:#fff;margin:12px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #0002}
+input,textarea,select{width:100%;box-sizing:border-box;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;background:#fff}
+button{background:#1877f2;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-size:16px;cursor:pointer}
+.green{background:#25d366}.red{background:#e8112d}.gray{background:#e4e6eb;color:#000}
+img.post{width:100%;border-radius:10px;margin-top:8px}
+.name{font-weight:bold}.time{color:#666;font-size:12px}
+.row{display:flex;gap:8px;margin-top:8px}.row button{flex:1}
+.cmt{background:#f0f2f5;padding:7px 10px;border-radius:8px;margin:5px 0;font-size:14px}
+.member{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid #eee}
+.blood{background:#e8112d;color:#fff;padding:2px 10px;border-radius:20px;font-weight:bold}
+#cap{background:#f0f2f5;padding:12px;border-radius:10px;white-space:pre-wrap;line-height:1.6}
+</style></head><body>
+<div id="intro" onclick="this.remove()">
+<div class="logos">
+<div class="logo"><img src="rc.png" onerror="this.outerHTML='🌙'"></div>
+<div class="logo"><img src="blsc.png" onerror="this.outerHTML='🏫'"></div></div>
+<h1>BIAM Laboratory School and College</h1>
+<h2>Red Crescent Youth Bogura</h2>
+<p>Made by a member of Red Crescent<br>and a student of BIAM Laboratory School<br>and College Bogura</p></div>
+
+<div class="top"><b>BLSCRCY</b>
+<div>BIAM Laboratory School and College</div>
+<div>Red Crescent Youth Bogura</div></div>
+
+<div class="box" style="text-align:center"><b>আমাদের সম্পর্কে</b>
+<p style="color:#555">BIAM Laboratory School and College, Bogura<br>Red Crescent Youth Bogura<br>
+Made by a member of Red Crescent and a student of BIAM Laboratory School and College Bogura</p>
+<p>👑 লিডার: <b id="leaderName">এখনো বসানো হয় নাই</b></p></div>
+
+<div class="box"><h3>📝 সদস্য হওয়ার ফরম</h3>
+<input id="fn" placeholder="তোমার পুরা নাম">
+<input id="fc" placeholder="শ্রেণি ও শাখা (যেমন: ৯ম, ক)">
+<select id="fb"><option value="">রক্তের গ্রুপ বেছে নাও</option>
+<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+<option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+<input id="fp" placeholder="মোবাইল নম্বর">
+<textarea id="fm" placeholder="কিছু বলতে চাইলে লেখো"></textarea>
+<button class="green" style="width:100%" onclick="sendForm()">💬 হোয়াটসঅ্যাপে পাঠাও</button></div>
+
+<div class="box"><h3>✍️ বাংলায় ক্যাপশন বানাও</h3>
+<select id="topic">
+<option>রক্তদান</option><option>বৃক্ষরোপণ</option><option>সচেতনতা</option>
+<option>প্রাথমিক চিকিৎসা</option><option>শীতবস্ত্র বিতরণ</option><option>পরিষ্কার পরিচ্ছন্নতা</option>
+<option>ডেঙ্গু সতর্কতা</option><option>বন্যায় সাহায্য</option></select>
+<button style="width:100%" onclick="caption()">ক্যাপশন বানাও</button>
+<p id="cap">বাটনে চাপ দিলেই ক্যাপশন আসবো।</p>
+<button class="gray" style="width:100%" onclick="navigator.clipboard.writeText(document.getElementById('cap').innerText);alert('কপি হইছে ✅')">ক্যাপশন কপি করো</button></div>
+
+<div class="box"><h3>🩸 সদস্যদের তালিকা</h3><div id="members">লোড হইতেছে...</div></div>
+
+<div id="auth" class="box"><h3>লগইন / নতুন অ্যাকাউন্ট</h3>
+<input id="u" placeholder="তোমার নাম (ইংরেজিতে, যেমন: safi)">
+<input id="p" type="password" placeholder="পাসওয়ার্ড">
+<button onclick="login()">ঢোকো</button>
+<p style="color:#666;font-size:13px">নতুন হইলে একইভাবে নাম আর পাসওয়ার্ড দিলেই অ্যাকাউন্ট হইয়া যাইবো।</p></div>
+
+<div id="app" style="display:none">
+<div class="box"><b id="me"></b> <button class="gray" style="float:right" onclick="out()">বের হও</button>
+<textarea id="t" placeholder="কী ভাবতেছো? লেখো..."></textarea>
+<input id="f" type="file" accept="image/*">
+<label><input type="checkbox" id="isLeader" style="width:auto"> 👑 লিডার হিসাবে পোস্ট (পিন লাগবো)</label>
+<input id="pin" type="password" placeholder="লিডার পিন (শুধু লিডার পোস্টে)">
+<button onclick="post()" style="width:100%">পোস্ট দাও</button></div>
+
+<div class="box"><h3>👑 লিডারের সেটিং</h3>
+<p style="color:#666;font-size:13px">প্রথমবার পিন আর লিডারের নাম বসাইলে সেভ হইয়া যাইবো। পরে বদলাইতে আগের পিন লাগবো।</p>
+<input id="newLeader" placeholder="লিডার / গ্রুপ লিডারের নাম">
+<input id="oldPin" type="password" placeholder="আগের পিন (প্রথমবার খালি রাখো)">
+<input id="newPin" type="password" placeholder="নতুন পিন">
+<button class="red" style="width:100%" onclick="saveLeader()">সেভ করো</button>
+<h3>সদস্য যোগ করো</h3>
+<input id="mn" placeholder="সদস্যের নাম">
+<select id="mb"><option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+<option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+<button style="width:100%" onclick="addMember()">তালিকায় যোগ করো</button></div>
+
+<div id="feed"></div></div>
+
+<script>
+const DB="https://blscrcy-9cdb6-default-rtdb.asia-southeast1.firebasedatabase.app";
+let me=localStorage.me||"";
+const $=id=>document.getElementById(id);
+const esc=s=>(s||"").replace(/</g,"&lt;");
+function sendForm(){
+ if(!$("fn").value.trim())return alert("নাম লেখো");
+ let msg="BLSCRCY সদস্য ফরম\nনাম: "+$("fn").value+"\nশ্রেণি: "+$("fc").value+
+ "\nরক্তের গ্রুপ: "+$("fb").value+"\nমোবাইল: "+$("fp").value+"\nকথা: "+$("fm").value;
+ location.href="https://wa.me/8801789806397?text="+encodeURIComponent(msg);
+}
+const CAPS={
+"রক্তদান":["🩸 রক্ত দিন, জীবন বাঁচান।\nতোমার এক ব্যাগ রক্তই কারো বেঁচে থাকার কারণ হইতে পারে।\n#RedCrescent #BLSCRCY #রক্তদান","🩸 আজ আমি রক্ত দিলাম, তুমি কবে দিবা?\nমানবতার সেবায় এগিয়ে আসো।\n#BLSCRCY #RedCrescentYouth"],
+"বৃক্ষরোপণ":["🌳 গাছ লাগান, পরিবেশ বাঁচান।\nআজকের ছোট চারাই আগামী দিনের ছায়া।\n#BLSCRCY #বৃক্ষরোপণ"],
+"সচেতনতা":["📢 সচেতন হোন, নিরাপদ থাকুন।\nনিজে জানুন, অন্যকেও জানান।\n#BLSCRCY #সচেতনতা"],
+"প্রাথমিক চিকিৎসা":["⛑️ প্রাথমিক চিকিৎসা জানা থাকলে বিপদে জীবন বাঁচানো যায়।\nপ্রশিক্ষণে যোগ দিন।\n#BLSCRCY #FirstAid"],
+"শীতবস্ত্র বিতরণ":["🧣 উষ্ণতা ছড়িয়ে দিন।\nতোমার পুরনো শীতের কাপড়ই কারো শীতের ভরসা।\n#BLSCRCY #শীতবস্ত্র"],
+"পরিষ্কার পরিচ্ছন্নতা":["🧹 পরিষ্কার স্কুল, সুস্থ আমরা।\nময়লা ডাস্টবিনে ফেলুন।\n#BLSCRCY #পরিচ্ছন্নতা"],
+"ডেঙ্গু সতর্কতা":["🦟 জমে থাকা পানি ফেলে দিন, ডেঙ্গু থেকে বাঁচুন।\n#BLSCRCY #ডেঙ্গু_সতর্কতা"],
+"বন্যায় সাহায্য":["🤲 বন্যায় ক্ষতিগ্রস্ত মানুষের পাশে দাঁড়ান।\nমানুষ মানুষের জন্য।\n#BLSCRCY #RedCrescent"]};
+function caption(){let a=CAPS[$("topic").value];
+ $("cap").innerText=a[Math.floor(Math.random()*a.length)]}
+async function getLeader(){return await(await fetch(DB+"/leader.json")).json()||{}}
+async function saveLeader(){
+ let L=await getLeader();
+ if(L.pin&&L.pin!==$("oldPin").value)return alert("আগের পিন ভুল");
+ if(!$("newPin").value)return alert("নতুন পিন দাও");
+ await fetch(DB+"/leader.json",{method:"PUT",body:JSON.stringify({name:$("newLeader").value,pin:$("newPin").value})});
+ alert("সেভ হইছে ✅");loadInfo();
+}
+async function addMember(){
+ let L=await getLeader();
+ if(L.pin&&L.pin!==$("oldPin").value&&L.pin!==$("pin").value)return alert("লিডার পিন দাও উপরের ঘরে");
+ if(!$("mn").value.trim())return alert("সদস্যের নাম লেখো");
+ await fetch(DB+"/members.json",{method:"POST",body:JSON.stringify({n:$("mn").value,b:$("mb").value})});
+ $("mn").value="";loadInfo();
+}
+async function loadInfo(){
+ let L=await getLeader();
+ if(L.name)$("leaderName").textContent=L.name;
+ let m=await(await fetch(DB+"/members.json")).json()||{};
+ $("members").innerHTML=Object.values(m).map(x=>
+ `<div class="member"><span>👤 ${esc(x.n)}</span><span class="blood">${esc(x.b)}</span></div>`).join("")
+ ||"এখনো কোনো সদস্য যোগ হয় নাই।";
+}
+async function login(){
+ let u=$("u").value.trim().toLowerCase(),p=$("p").value;
+ if(!u||!p)return alert("নাম আর পাসওয়ার্ড দাও");
+ let d=await(await fetch(DB+"/users/"+u+".json")).json();
+ if(d&&d.p!==p)return alert("পাসওয়ার্ড ভুল");
+ if(!d)await fetch(DB+"/users/"+u+".json",{method:"PUT",body:JSON.stringify({p})});
+ me=u;localStorage.me=u;show();
+}
+function out(){localStorage.removeItem("me");location.reload()}
+function show(){if(!me)return;$("auth").style.display="none";$("app").style.display="block";
+ $("me").textContent="👤 "+me;load();setInterval(load,4000)}
+function shrink(file){return new Promise(res=>{
+ if(!file)return res("");
+ let img=new Image();img.onload=()=>{
+  let c=document.createElement("canvas"),s=Math.min(1,800/img.width);
+  c.width=img.width*s;c.height=img.height*s;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  res(c.toDataURL("image/jpeg",.7))};
+ img.src=URL.createObjectURL(file)})}
+async function post(){
+ let leader=false;
+ if($("isLeader").checked){
+  let L=await getLeader();
+  if(!L.pin)return alert("আগে নিচে লিডারের পিন সেভ করো");
+  if(L.pin!==$("pin").value)return alert("লিডার পিন ভুল");
+  leader=true;
+ }
+ let img=await shrink($("f").files[0]);
+ if(!$("t").value.trim()&&!img)return alert("কিছু লেখো বা ছবি দাও");
+ await fetch(DB+"/posts.json",{method:"POST",body:JSON.stringify({u:me,t:$("t").value,img,leader,time:Date.now(),likes:{},cmts:{}})});
+ $("t").value="";$("f").value="";load();
+}
+async function load(){
+ let d=await(await fetch(DB+"/posts.json")).json()||{};
+ $("feed").innerHTML=Object.keys(d).reverse().map(id=>{let x=d[id],lk=Object.keys(x.likes||{}).length;
+  let cm=Object.values(x.cmts||{}).map(c=>`<div class="cmt"><b>${esc(c.u)}:</b> ${esc(c.t)}</div>`).join("");
+  return `<div class="box"><div class="name">${x.leader?"👑 লিডার: ":"👤 "}${esc(x.u)}</div>
+  <div class="time">${new Date(x.time).toLocaleString()}</div>
+  <p>${esc(x.t)}</p>${x.img?`<img class="post" src="${x.img}">`:""}
+  <div class="row"><button class="gray" onclick="like('${id}')">👍 লাইক (${lk})</button>
+  ${x.u===me?`<button class="gray" onclick="del('${id}')">🗑 মুছো</button>`:""}</div>
+  ${cm}<div class="row"><input id="c${id}" placeholder="কমেন্ট লেখো...">
+  <button onclick="cmt('${id}')">পাঠাও</button></div></div>`}).join("")||'<div class="box">এখনো কোনো পোস্ট নাই।</div>';
+}
+async function like(id){await fetch(DB+"/posts/"+id+"/likes/"+me+".json",{method:"PUT",body:"true"});load()}
+async function del(id){if(confirm("মুইছা ফেলবা?")){await fetch(DB+"/posts/"+id+".json",{method:"DELETE"});load()}}
+async function cmt(id){let v=$("c"+id).value.trim();if(!v)return;
+ await fetch(DB+"/posts/"+id+"/cmts.json",{method:"POST",body:JSON.stringify({u:me,t:v})});load()}
+loadInfo();show();
+</script></body></html>
