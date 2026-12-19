@@ -6,9 +6,8 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#f2f3f7;color:#111;padding-bottom:86px}
 #intro{position:fixed;inset:0;background:radial-gradient(circle,#3a0d12,#000 72%);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;animation:out 1s ease 7s forwards}
-.logos{display:flex;gap:16px}.logos div{width:126px;height:126px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 0 35px #ff2233;animation:come 1.6s both}
-.logos div:last-child{animation-delay:1.2s;box-shadow:0 0 35px #2277ff}
-.logos img{width:100%;height:100%;object-fit:contain}
+.logos{display:flex;gap:16px}.logos canvas{width:128px;height:128px;border-radius:50%;background:#fff;box-shadow:0 0 35px #ff2233;animation:come 1.6s both}
+.logos canvas:last-child{animation-delay:1.2s;box-shadow:0 0 35px #2277ff}
 #intro h1{margin-top:22px;font-size:26px;opacity:0;animation:up 1.4s ease 2.4s both}
 #intro h2{color:#ff5566;font-size:18px;margin-top:8px;opacity:0;animation:up 1.4s ease 3.2s both}
 #intro p{color:#ccc;margin-top:18px;line-height:1.6;opacity:0;animation:up 1.6s ease 4.2s both}
@@ -17,7 +16,10 @@ body{background:#f2f3f7;color:#111;padding-bottom:86px}
 @keyframes out{to{opacity:0;visibility:hidden}}
 header{background:linear-gradient(90deg,#7b2ff7,#00c6ff);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
 .top{display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:20px}.top button{border:none;padding:9px 13px;border-radius:20px;font-weight:bold;margin-left:6px}
+.top b{font-size:19px}
+.sign{display:flex;gap:7px;align-items:center}
+.sign button{border:none;background:#fff;border-radius:22px;padding:7px 13px;font-weight:bold;display:flex;align-items:center;gap:7px;cursor:pointer}
+.sign svg{width:19px;height:19px}
 #search{width:100%;margin-top:12px;padding:14px 16px;border:none;border-radius:14px;font-size:16px;outline:none}
 .chips{display:flex;gap:8px;overflow:auto;padding:12px 16px}
 .chips button{border:none;background:#fff;padding:9px 15px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 8px #0001}
@@ -27,12 +29,11 @@ main{padding:0 16px;max-width:1100px;margin:auto}h3{margin:16px 0 10px}
 .card:before{content:"";position:absolute;width:150px;height:150px;border:22px solid #ffffff2e;border-radius:50%;right:-55px;top:-55px}
 .card .ic{font-size:46px;margin-bottom:auto}
 .card small{font-weight:normal;opacity:.92}
-.photo{padding:0}.photo:before{display:none}
-.photo img{width:100%;height:100%;object-fit:cover}
+.photo{padding:0}.photo:before{display:none}.photo img{width:100%;height:100%;object-fit:cover}
 .stick{background:#fff;color:#111;align-items:center;justify-content:center;font-size:52px;height:104px}
 .stick:before{display:none}.stick small{font-size:13px;margin-top:6px}
 #stage{background:#e8eaf2;border-radius:18px;padding:12px;display:flex;justify-content:center;overflow:auto}
-canvas{max-width:100%;border-radius:6px;box-shadow:0 6px 24px #0003;touch-action:none;background:#fff}
+#cv{max-width:100%;border-radius:6px;box-shadow:0 6px 24px #0003;touch-action:none;background:#fff}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .bar button,.bar label{background:#fff;border:none;padding:11px 14px;border-radius:13px;box-shadow:0 2px 8px #0001;cursor:pointer}
 .bar .red{background:#e8112d;color:#fff;font-weight:bold}
@@ -46,12 +47,15 @@ nav button{background:none;border:none;font-size:11px;display:flex;flex-directio
 nav span{font-size:21px}.hide{display:none}#msg{color:#555;margin:8px 0}
 </style></head><body>
 <div id="intro" onclick="this.remove()">
-<div class="logos"><div id="rcBox"></div><div id="blBox"></div></div>
+<div class="logos"><canvas id="rcIntro" width="500" height="500"></canvas>
+<canvas id="blIntro" width="500" height="500"></canvas></div>
 <h1>BIAM Laboratory School and College</h1><h2>Red Crescent Youth Bogura</h2>
 <p>Made by a member of Red Crescent<br>and a student of BIAM Laboratory School<br>and College Bogura</p></div>
 <header><div class="top"><b>BLSCRCY STUDIOS</b>
-<div><span id="user"></span><button onclick="signin('Google')">G</button>
-<button onclick="signin('Facebook')" style="background:#1877f2;color:#fff">f</button></div></div>
+<div class="sign"><span id="user"></span>
+<button onclick="signin('Google')"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Google</button>
+<button onclick="signin('Facebook')"><svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook</button>
+</div></div>
 <input id="search" placeholder="🔍 পোস্টার খুঁজো... রক্তদান, ঈদ, birthday, logo, education">
 </header><div class="chips" id="chips"></div>
 <main>
@@ -70,10 +74,9 @@ nav span{font-size:21px}.hide{display:none}#msg{color:#555;margin:8px 0}
 <button onclick="addText('শিরোনাম',110)"><b style="font-size:22px">শিরোনাম</b></button>
 <button onclick="addText('ছোট শিরোনাম',64)"><b>ছোট শিরোনাম</b></button>
 <button onclick="addText('সাধারণ লেখা এখানে লেখো',42)">সাধারণ লেখা</button></div></section>
-<section id="sec-upload" class="hide"><h3>আপলোড ও ভিডিও</h3><div class="bar">
+<section id="sec-upload" class="hide"><h3>ছবি আপলোড</h3><div class="bar">
 <label>🖼 ছবি আনো<input type="file" accept="image/*" hidden onchange="importImg(event)"></label>
-<label>🎬 ছবি দিয়া ভিডিও<input type="file" accept="image/*" multiple hidden onchange="makeVideo(event)"></label>
-<span id="vmsg"></span></div></section>
+</div></section>
 <section id="sec-bg" class="hide"><h3>ব্যাকগ্রাউন্ড রঙ</h3><div class="bgs" id="bgs"></div></section>
 <h3>ডিজাইন</h3><div class="bar"><button onclick="undo()">↩ আগেরটা</button>
 <button onclick="save()">💾 সেভ</button>
@@ -98,28 +101,54 @@ nav span{font-size:21px}.hide{display:none}#msg{color:#555;margin:8px 0}
 <button onclick="show('upload')"><span>⬆</span>আপলোড</button>
 <button onclick="show('bg')"><span>🖌</span>ব্যাকগ্রাউন্ড</button></nav>
 <script>
-const RC_URLS=[
-"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/512px-Bangladesh_Red_Crescent_Society_Logo.svg.png",
-"https://sparkengineering-bd.com/wp-content/uploads/2025/11/Bangladesh_Red_Crescent_Society_Logo-1024x1024.png"];
-const BL_URLS=[
-"https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg",
-"https://images.weserv.nl/?url=blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg"];
-function loadImg(urls,i,ok,fail){if(i>=urls.length)return fail&&fail();
-let im=new Image();im.crossOrigin="anonymous";
-im.onload=()=>ok(im);im.onerror=()=>loadImg(urls,i+1,ok,fail);im.src=urls[i]}
-let logoImgs={},pending=[];
-function crescent(){let c=document.createElement("canvas");c.width=c.height=500;let g=c.getContext("2d");
-g.fillStyle="#fff";g.fillRect(0,0,500,500);g.fillStyle="#007642";
-g.beginPath();g.arc(250,250,240,0,7);g.fill();g.fillStyle="#fff";
-g.beginPath();g.arc(250,250,182,0,7);g.fill();g.fillStyle="#ce181e";
-g.beginPath();g.arc(232,250,126,0,7);g.fill();g.fillStyle="#fff";
-g.beginPath();g.arc(284,250,106,0,7);g.fill();return c}
-logoImgs.rc=crescent();rcBox.innerHTML="<span style='font-size:76px'>🌙</span>";
-loadImg(RC_URLS,0,im=>{logoImgs.rc=im;rcBox.innerHTML="";rcBox.appendChild(im.cloneNode());
-els.forEach(e=>{if(e.logo=="rc")e.img=im});draw()});
-loadImg(BL_URLS,0,im=>{logoImgs.bl=im;blBox.innerHTML="";blBox.appendChild(im.cloneNode());
-els.forEach(e=>{if(e.logo=="bl")e.img=im});draw()},
-()=>blBox.innerHTML="<b style='color:#1246a0;font-size:34px'>BLSC</b>");
+function ringText(g,text,r,start,end,size,color){
+g.fillStyle=color;g.font="bold "+size+"px sans-serif";
+g.textAlign="center";g.textBaseline="middle";
+for(let i=0;i<text.length;i++){let a=start+(end-start)*(i/(text.length-1));
+g.save();g.translate(250+Math.cos(a)*r,250+Math.sin(a)*r);
+g.rotate(a+Math.PI/2);g.fillText(text[i],0,0);g.restore()}}
+function drawRC(c){let g=c.getContext("2d");
+g.fillStyle="#fff";g.fillRect(0,0,500,500);
+g.fillStyle="#007642";g.beginPath();g.arc(250,250,246,0,7);g.fill();
+g.fillStyle="#fff";g.beginPath();g.arc(250,250,178,0,7);g.fill();
+ringText(g,"BANGLADESH RED CRESCENT SOCIETY",212,-Math.PI*0.92,-Math.PI*0.08,30,"#fff");
+g.fillStyle="#fff";g.font="bold 34px sans-serif";g.textAlign="center";
+g.fillText("BDRCS",250,458);
+g.beginPath();g.arc(118,442,13,0,7);g.arc(382,442,13,0,7);g.fill();
+g.fillStyle="#ce181e";g.beginPath();g.arc(228,250,128,0,7);g.fill();
+g.fillStyle="#fff";g.beginPath();g.arc(282,250,108,0,7);g.fill();return c}
+function drawBL(c){let g=c.getContext("2d");
+g.fillStyle="#fff";g.fillRect(0,0,500,500);
+g.fillStyle="#1d3f9e";g.beginPath();g.arc(250,238,232,0,7);g.fill();
+g.fillStyle="#fff";g.beginPath();g.arc(250,238,168,0,7);g.fill();
+g.save();g.translate(0,-12);
+ringText(g,"BIAM LABORATORY SCHOOL & COLLEGE, BOGURA",200,-Math.PI*0.95,-Math.PI*0.05,25,"#fff");
+g.restore();
+g.strokeStyle="#1d3f9e";g.lineWidth=7;g.fillStyle="#fff";
+g.beginPath();g.moveTo(250,150);g.quadraticCurveTo(185,118,128,138);
+g.lineTo(128,262);g.quadraticCurveTo(185,242,250,274);
+g.quadraticCurveTo(315,242,372,262);g.lineTo(372,138);
+g.quadraticCurveTo(315,118,250,150);g.closePath();g.fill();g.stroke();
+g.beginPath();g.moveTo(250,150);g.lineTo(250,274);g.stroke();
+g.lineWidth=4;for(let i=0;i<4;i++){let y=168+i*24;
+g.beginPath();g.moveTo(148,y);g.quadraticCurveTo(198,y-14,232,y+2);g.stroke();
+g.beginPath();g.moveTo(352,y);g.quadraticCurveTo(302,y-14,268,y+2);g.stroke()}
+g.fillStyle="#1d3f9e";g.font="italic 19px serif";g.textAlign="center";
+g.fillText("The toughest task of a human",250,312);
+g.fillText("is to humanise",250,338);
+g.fillStyle="#fff";g.strokeStyle="#1d3f9e";g.lineWidth=6;
+g.beginPath();g.moveTo(58,392);g.lineTo(442,392);g.lineTo(408,452);
+g.lineTo(442,486);g.lineTo(58,486);g.lineTo(92,452);g.lineTo(58,392);
+g.closePath();g.fill();g.stroke();
+g.fillStyle="#1d3f9e";g.font="bold 62px serif";g.fillText("B L S C",250,452);
+return c}
+let rcCanvas=drawRC(document.createElement("canvas"));
+rcCanvas.width=rcCanvas.height=500;drawRC(rcCanvas);
+let blCanvas=drawBL(document.createElement("canvas"));
+blCanvas.width=blCanvas.height=500;drawBL(blCanvas);
+drawRC(document.getElementById("rcIntro"));
+drawBL(document.getElementById("blIntro"));
+let logoImgs={rc:rcCanvas,bl:blCanvas};
 let cv=document.getElementById("cv"),x=cv.getContext("2d");
 let els=[],sel=null,bg=["#1246a0","#00c6ff"],drag=null,hist=[];
 const RAW=[
@@ -163,25 +192,25 @@ const RAW=[
 ["ডেঙ্গু সতর্কতা","মশা থেকে বাঁচুন","🦟","#c0ca33","#558b2f","","dengue mosquito"],
 ["বন্যা সতর্কতা","নিরাপদ জায়গায় যান","🌊","#37474f","#102027","","flood warning"],
 ["আগুন থেকে সাবধান","সতর্ক থাকুন","🔥","#e64a19","#7f1d00","","fire safety"],
-["প্রাথমিক চিকিৎসা","প্রশিক্ষণে যোগ দিন","⛑️","#e8112d","#ffffff","","first aid training"],
+["প্রাথমিক চিকিৎসা","প্রশিক্ষণে যোগ দিন","⛑️","#e8112d","#7a0013","","first aid training"],
 ["স্বেচ্ছাসেবক ডাক","মানবতার সেবায় এগিয়ে আসুন","🤲","#006a4e","#003d2b","","volunteer red crescent"],
 ["শীতবস্ত্র বিতরণ","উষ্ণতা ছড়িয়ে দিন","🧣","#0277bd","#4fc3f7","","winter clothes donation"],
-["ইফতার বিতরণ","সবার সাথে ভাগ করে নিন","🍽️","#00897b","#f9a825","","iftar donation"],
-["কুরবানির ঈদ","ত্যাগের মহিমা","🐄","#2e7d32","#f9a825","","eid ul adha qurbani"],
+["ইফতার বিতরণ","সবার সাথে ভাগ করে নিন","🍽️","#00897b","#00594a","","iftar donation"],
+["কুরবানির ঈদ","ত্যাগের মহিমা","🐄","#2e7d32","#1b5e20","","eid ul adha qurbani"],
 ["হজ মোবারক","আল্লাহ কবুল করুন","🕋","#263238","#b8860b","","hajj"],
 ["সাংস্কৃতিক অনুষ্ঠান","গান, নাচ আর কবিতা","🎤","#8e24aa","#ff4081","তারিখ লেখো","cultural program music"],
 ["বিজ্ঞান মেলা","নতুন আবিষ্কারের খোঁজে","🔬","#006064","#00bfa5","","science fair"],
-["বই মেলা","বই পড়ুন, জ্ঞান বাড়ান","📖","#6a1b9a","#f9a825","","book fair"],
+["বই মেলা","বই পড়ুন, জ্ঞান বাড়ান","📖","#6a1b9a","#311b92","","book fair"],
 ["ছবি আঁকা প্রতিযোগিতা","রঙে রঙে মন","🎨","#fb8c00","#d81b60","","drawing competition art"],
 ["ভ্রমণ অফার","ঘুরে আসুন সুন্দর জায়গা","✈️","#039be5","#7b2ff7","","travel tour"],
 ["হোটেল অফার","আরামদায়ক থাকা","🏨","#283593","#b8860b","","hotel offer"],
 ["জিম ও ফিটনেস","শক্তিশালী হও","🏋️","#212121","#e8112d","","gym fitness"],
 ["যোগ ব্যায়াম","মন ও শরীরের শান্তি","🧘","#7cb342","#33691e","","yoga meditation"],
 ["সেলুন অফার","নতুন লুক, নতুন তুমি","💇","#4a148c","#ff4081","","salon beauty"],
-["ফ্যাশন সেল","নতুন কালেকশন এসেছে","👗","#ad1457","#f8bbd0","","fashion clothing sale"],
-["মোবাইল অফার","নতুন ফোন এসেছে","📲","#1565c0","#00e5ff","","mobile phone offer"],
+["ফ্যাশন সেল","নতুন কালেকশন এসেছে","👗","#ad1457","#880e4f","","fashion clothing sale"],
+["মোবাইল অফার","নতুন ফোন এসেছে","📲","#1565c0","#00acc1","","mobile phone offer"],
 ["কম্পিউটার কোর্স","শিখুন নতুন দক্ষতা","💻","#283593","#00acc1","","computer course"],
-["ইংরেজি কোর্স","সহজে ইংরেজি শিখুন","🔤","#ef6c00","#f9a825","","english course spoken"],
+["ইংরেজি কোর্স","সহজে ইংরেজি শিখুন","🔤","#ef6c00","#bf360c","","english course spoken"],
 ["খালি পোস্টার","নিজের মতো সাজাও","⬜","#ffffff","#dddddd","","blank white"]];
 const T=RAW.map(r=>({title:r[0],sub:r[1],icon:r[2],c1:r[3],c2:r[4],badge:r[5],kw:r[6]}));
 function renderTemps(list){temps.innerHTML="";
@@ -209,8 +238,9 @@ try{let r=await fetch("https://api.openverse.org/v1/images/?q="+encodeURICompone
 let j=await r.json();msg.textContent="";
 (j.results||[]).forEach(p=>{let d=document.createElement("div");d.className="card photo";
 d.innerHTML=`<img src="${p.thumbnail||p.url}">`;
-d.onclick=()=>loadImg([p.url,p.thumbnail],0,im=>{push();
-let e={type:"img",img:im,x:540,y:675,size:760,rot:0,op:1};els.push(e);sel=e;sync();draw()});
+d.onclick=()=>{let im=new Image();im.crossOrigin="anonymous";
+im.onload=()=>{push();let e={type:"img",img:im,x:540,y:675,size:760,rot:0,op:1};
+els.push(e);sel=e;sync();draw()};im.src=p.url};
 photos.appendChild(d)});
 if(!photos.children.length)msg.textContent="ছবি পাওয়া যায় নাই, ইংরেজিতে খুঁজে দেখো"}
 catch(e){msg.textContent="ছবি খোঁজা যায় নাই, ইন্টারনেট দেখো"}}
@@ -225,36 +255,4 @@ document.getElementById("sec-"+s).classList.toggle("hide",s!=id));scrollTo({top:
 let b=document.createElement("button");b.style.background=c;
 b.onclick=()=>{push();bg=[c,c];draw()};bgs.appendChild(b)});
 function push(){hist.push(JSON.stringify({bg,els:els.filter(e=>e.type!="img")}));if(hist.length>30)hist.shift()}
-function undo(){let h=hist.pop();if(!h)return;let s=JSON.parse(h);bg=s.bg;
-els=els.filter(e=>e.type=="img").concat(s.els);sel=null;draw()}
-function T_(text,y,size,color,font){return{type:"text",text,x:540,y,size,color,font:font||"sans-serif",rot:0,op:1}}
-function S_(shape,x,y,size,color,op){return{type:"shape",shape,x,y,size,color,rot:0,op:op==null?1:op}}
-function template(t){push();bg=[t.c1,t.c2];els=[];sel=null;
-let light=t.c1=="#ffffff",ink=light?"#16324f":"#ffffff";
-els.push(S_("ring",930,120,520,"#ffffff",.28));
-els.push(S_("ring",90,1230,460,"#ffffff",.22));
-els.push(S_("circle",120,330,90,"#ffffff",.35));
-els.push(S_("dots",880,430,220,"#ffffff",.55));
-els.push(S_("dots",200,1010,220,"#ffffff",.45));
-els.push(S_("wave",540,1350,1080,"#000000",.22));
-els.push(S_("circle",540,470,390,"#ffffff",.96));
-els.push(T_(t.icon,470,240,"#111111"));
-if(t.badge){els.push(S_("pill",540,735,430,"#ffd700",1));
-els.push(T_(t.badge,735,46,"#5c2e00"))}
-let words=t.title.split(" "),lines=[],cur="";
-words.forEach(w=>{if((cur+" "+w).trim().length>16){lines.push(cur.trim());cur=w}else cur+=" "+w});
-lines.push(cur.trim());
-els.push(T_(lines.join("\n"),t.badge?900:840,lines.length>1?86:104,ink));
-els.push(S_("line",540,t.badge?1035:975,300,"#ffd700",1));
-els.push(T_(t.sub,1095,50,ink));
-els.push(S_("rect",540,1292,1080,"#000000",.35));
-els.push(T_("Red Crescent Youth Bogura  •  BIAM Laboratory School and College",1292,36,"#ffffff"));
-addLogo("rc",150,160,true);addLogo("bl",930,160,true);draw();
-document.getElementById("stage").scrollIntoView({behavior:"smooth"})}
-function addText(t,s){push();let e=T_(t,675,s,col.value,font.value);
-els.push(e);sel=e;sync();draw()}
-function addShape(k){push();let e=S_(k,540,675,280,col.value);
-els.push(e);sel=e;sync();draw()}
-function addLogo(k,px=540,py=320,quiet){if(!quiet)push();
-let im=logoImgs[k];if(!im){alert("লোগো এখনো আসতেছে, একটু পরে আবার চাপ দাও");return}
-let e={type:"img",logo:k,img:im,x:px,y:py,size:23
+func
