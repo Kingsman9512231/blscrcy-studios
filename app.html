@@ -9,12 +9,11 @@
 body{margin:0;background:#f4f8ff;color:#222}
 #intro{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border-top:10px solid #007642;border-bottom:10px solid #1565c0}
 .logos{display:flex;gap:14px;justify-content:center;align-items:center}
-.logobox{width:105px;height:105px;background:#fff;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.logobox{width:105px;height:105px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:4px}
 .logobox img{width:100%;height:100%;object-fit:contain}
-.logobox .blsc{width:100%;height:100%;object-fit:contain;transform:scale(1.55)}
 #intro h1{color:#d32f2f;margin:14px 0 4px;font-size:24px;line-height:1.4}
 header{background:linear-gradient(135deg,#007642,#1565c0);color:#fff;text-align:center;padding:22px 16px;border-bottom:6px solid #d32f2f}
-header .logobox{width:84px;height:84px}
+header .logobox{width:96px;height:96px}
 header h1{margin:12px 0 4px;font-size:23px;line-height:1.4}
 header p{margin:0}
 nav{display:flex;gap:8px;justify-content:center;padding:12px;flex-wrap:wrap;background:#fff}
@@ -42,7 +41,7 @@ small{color:#777}
 
 <div id="intro">
 <div class="logos">
-<div class="logobox"><img class="blsc" src="https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg"></div>
+<div class="logobox"><img src="https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg"></div>
 <div class="logobox"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/250px-Bangladesh_Red_Crescent_Society_Logo.svg.png"></div>
 </div>
 <h1>BIAM Laboratory School and College Red Crescent Youth, Bogura</h1>
@@ -51,7 +50,7 @@ small{color:#777}
 
 <header>
 <div class="logos">
-<div class="logobox"><img class="blsc" src="https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg"></div>
+<div class="logobox"><img src="https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg"></div>
 <div class="logobox"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/250px-Bangladesh_Red_Crescent_Society_Logo.svg.png"></div>
 </div>
 <h1>BIAM Laboratory School and College Red Crescent Youth, Bogura</h1>
@@ -164,27 +163,21 @@ function load(){
   fetch(DB+"/posts.json").then(r=>r.json()).then(d=>{
     var box=document.getElementById('posts'); box.innerHTML='';
     if(!d){box.innerHTML='<div class="card">No posts yet.</div>';return;}
-    Object.values(d).reverse().forEach(p=>{
+    Object.values(d).filter(p=>p && p.title).reverse().forEach(p=>{
       var media='';
       if(p.media && p.mtype==='video') media='<video controls src="'+p.media+'"></video>';
       else if(p.media) media='<img src="'+p.media+'">';
       box.innerHTML+='<div class="card post"><h3>'+p.title+'</h3>'+media+'<p>'+p.text+'</p><small>'+p.date+'</small></div>';
     });
+    if(box.innerHTML==='') box.innerHTML='<div class="card">No posts yet.</div>';
   }).catch(()=>{document.getElementById('posts').innerHTML='<div class="card">Posts could not be loaded.</div>';});
 }
 function post(){
   var pin=document.getElementById('pin').value;
-  fetch(DB+"/pin.json").then(r=>r.json()).then(saved=>{
-    if(!saved){
-      if(!pin){alert('Set a PIN first');return;}
-      fetch(DB+"/pin.json",{method:'PUT',body:JSON.stringify(pin)});
-      alert('PIN saved. Remember it, then press Post Now again.'); return;
-    }
-    if(pin!==saved){alert('Wrong PIN');return;}
-    var p={title:title.value,text:text.value,media:mediaData,mtype:mediaType,date:new Date().toLocaleDateString()};
-    if(!p.title){alert('Write a title');return;}
-    fetch(DB+"/posts.json",{method:'POST',body:JSON.stringify(p)}).then(()=>{alert('Posted!');mediaData='';document.getElementById('preview').innerHTML='';load();});
-  });
+  if(pin!=="6397"){alert('Wrong PIN');return;}
+  var p={title:title.value,text:text.value,media:mediaData,mtype:mediaType,date:new Date().toLocaleDateString()};
+  if(!p.title){alert('Write a title');return;}
+  fetch(DB+"/posts.json",{method:'POST',body:JSON.stringify(p)}).then(()=>{alert('Posted!');mediaData='';document.getElementById('preview').innerHTML='';load();});
 }
 function sendForm(){
   var m=encodeURIComponent(
