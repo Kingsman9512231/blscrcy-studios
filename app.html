@@ -3,132 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLSC RCY</title>
+<title>BIAM Laboratory School and College,Red crescent youth,Bogura</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
 body{margin:0;background:#fff5f5;color:#222}
-header{background:#d32f2f;color:#fff;text-align:center;padding:28px 16px}
-header h1{margin:0;font-size:30px}
-header p{margin:6px 0 0}
+#intro{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#intro img{width:110px;height:110px;object-fit:contain;margin:8px}
+#intro h1{color:#d32f2f;margin:10px 0 4px}
+header{background:#d32f2f;color:#fff;text-align:center;padding:22px 16px}
+header img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;margin:0 6px}
+header h1{margin:10px 0 4px;font-size:26px}
+header p{margin:0}
 nav{display:flex;gap:8px;justify-content:center;padding:12px;flex-wrap:wrap}
-nav button{background:#fff;border:2px solid #d32f2f;color:#d32f2f;padding:9px 16px;border-radius:20px;font-weight:bold}
+nav button{background:#fff;border:2px solid #d32f2f;color:#d32f2f;padding:9px 15px;border-radius:20px;font-weight:bold}
 nav button.on{background:#d32f2f;color:#fff}
 section{display:none;max-width:640px;margin:auto;padding:16px}
 section.on{display:block}
-.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002;white-space:pre-line;line-height:1.7}
 .card b{color:#d32f2f}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
-.btn{width:100%;background:#d32f2f;color:#fff;border:0;padding:13px;border-radius:10px;font-size:16px;font-weight:bold}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.btn{width:100%;background:#d32f2f;color:#fff;border:0;padding:13px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
 .post img{width:100%;border-radius:10px}
 small{color:#777}
 </style>
 </head>
 <body>
 
+<div id="intro">
+<div>
+<img src="https://blscbogra.edu.bd/favicon.ico" onerror="this.style.display='none'">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/250px-Bangladesh_Red_Crescent_Society_Logo.svg.png">
+</div>
+<h1>বিএলএসসি রেড ক্রিসেন্ট যুব</h1>
+<p>বিয়াম ল্যাবরেটরি স্কুল এন্ড কলেজ, বগুড়া</p>
+<p>মানবতার সেবায় আমরা সবসময় পাশে আছি</p>
+</div>
+
 <header>
-<h1>BLSC RCY</h1>
-<p>Bogura Laboratory School & College<br>Red Crescent Youth</p>
+<div>
+<img src="https://blscbogra.edu.bd/favicon.ico" onerror="this.style.display='none'">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/250px-Bangladesh_Red_Crescent_Society_Logo.svg.png">
+</div>
+<h1>বিএলএসসি রেড ক্রিসেন্ট যুব</h1>
+<p>বিয়াম ল্যাবরেটরি স্কুল এন্ড কলেজ, বগুড়া</p>
 </header>
 
 <nav>
-<button class="on" onclick="tab('home',this)">Home</button>
-<button onclick="tab('committee',this)">Committee</button>
-<button onclick="tab('form',this)">Join Form</button>
-<button onclick="tab('caption',this)">Caption</button>
+<button class="on" onclick="tab('home',this)">হোম</button>
+<button onclick="tab('committee',this)">কমিটি</button>
+<button onclick="tab('form',this)">যোগদান ফরম</button>
+<button onclick="tab('caption',this)">ক্যাপশন</button>
 </nav>
 
 <section id="home" class="on">
-<h2>Posts</h2>
-<div id="posts">Loading...</div>
+<h2>পোস্টসমূহ</h2>
+<div id="posts">লোড হইতেছে...</div>
 <div class="card">
-<h3>Leader Post</h3>
-<input id="pin" type="password" placeholder="Leader PIN">
-<input id="title" placeholder="Post title">
-<textarea id="text" placeholder="Post lekho"></textarea>
-<input id="img" placeholder="Photo link (na thakle khali rakho)">
-<button class="btn" onclick="post()">Post Dao</button>
+<h3>দলনেতার পোস্ট</h3>
+<input id="pin" type="password" placeholder="দলনেতার পিন">
+<input id="title" placeholder="পোস্টের শিরোনাম">
+<textarea id="text" placeholder="পোস্ট লেখো"></textarea>
+<input id="img" placeholder="ছবির লিংক (না থাকলে খালি রাখো)">
+<button class="btn" onclick="post()">পোস্ট দাও</button>
 </div>
 </section>
 
 <section id="committee">
-<h2>Committee</h2>
-<div class="card"><b>Chief Adviser</b><br>Aminul Islam</div>
-<div class="card"><b>Responsible Teacher</b><br>Ruhul Amin</div>
-<div class="card"><b>Leader</b><br>M M Kamruzzaman Kayes</div>
-<div class="card"><b>Deputy Leader 1</b><br>Md Himayet Ali Showmik</div>
+<h2>কমিটি</h2>
+<div class="card"><b>প্রধান উপদেষ্টা</b><br>আমিনুল ইসলাম</div>
+<div class="card"><b>দায়িত্বপ্রাপ্ত শিক্ষক</b><br>রুহুল আমিন</div>
+<div class="card"><b>দলনেতা</b><br>এম এম কামরুজ্জামান কায়েস</div>
+<div class="card"><b>উপদলনেতা ১</b><br>মোঃ হিমায়েত আলী শৌমিক</div>
 </section>
 
 <section id="form">
-<h2>Join Form</h2>
-<input id="fname" placeholder="Tomar naam">
-<input id="fclass" placeholder="Class">
-<input id="froll" placeholder="Roll">
-<input id="fphone" placeholder="Mobile number">
-<button class="btn" onclick="sendForm()">WhatsApp e Pathao</button>
+<h2>যোগদান ফরম</h2>
+<input id="fname" placeholder="তোমার নাম">
+<input id="fclass" placeholder="শ্রেণি">
+<input id="froll" placeholder="রোল">
+<input id="fphone" placeholder="মোবাইল নাম্বার">
+<button class="btn" onclick="sendForm()">হোয়াটসঅ্যাপে পাঠাও</button>
 </section>
 
 <section id="caption">
-<h2>Bangla Caption</h2>
-<input id="topic" placeholder="Kisher caption? Jemon: Blood donation">
-<button class="btn" onclick="makeCaption()">Caption Banao</button>
+<h2>বাংলা ক্যাপশন তৈরি</h2>
+<input id="topic" placeholder="কিসের ক্যাপশন? যেমন: রক্তদান কর্মসূচি">
+<button class="btn" onclick="makeCaption()">বড় ক্যাপশন বানাও</button>
 <div class="card" id="cap"></div>
-<button class="btn" onclick="copyCap()">Copy Koro</button>
+<button class="btn" onclick="copyCap()">কপি করো</button>
 </section>
 
 <script>
 var DB="https://blscrcy-default-rtdb.asia-southeast1.firebasedatabase.app";
+setTimeout(function(){document.getElementById('intro').style.display='none';},2800);
 function tab(id,btn){
   document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
-  document.getElementById(id).classList.add('on');
-  btn.classList.add('on');
+  document.getElementById(id).classList.add('on'); btn.classList.add('on');
 }
 function load(){
   fetch(DB+"/posts.json").then(r=>r.json()).then(d=>{
     var box=document.getElementById('posts'); box.innerHTML='';
-    if(!d){box.innerHTML='<div class="card">Ekhono kono post nai.</div>';return;}
+    if(!d){box.innerHTML='<div class="card">এখনো কোনো পোস্ট নাই।</div>';return;}
     Object.values(d).reverse().forEach(p=>{
       box.innerHTML+='<div class="card post"><h3>'+p.title+'</h3>'+
-      (p.img?'<img src="'+p.img+'">':'')+
-      '<p>'+p.text+'</p><small>'+p.date+'</small></div>';
+      (p.img?'<img src="'+p.img+'">':'')+'<p>'+p.text+'</p><small>'+p.date+'</small></div>';
     });
-  }).catch(()=>{document.getElementById('posts').innerHTML='<div class="card">Post load hoilo na.</div>';});
+  }).catch(()=>{document.getElementById('posts').innerHTML='<div class="card">পোস্ট লোড হইলো না।</div>';});
 }
 function post(){
   var pin=document.getElementById('pin').value;
   fetch(DB+"/pin.json").then(r=>r.json()).then(saved=>{
     if(!saved){
-      if(!pin){alert('Age PIN bosao');return;}
+      if(!pin){alert('আগে পিন বসাও');return;}
       fetch(DB+"/pin.json",{method:'PUT',body:JSON.stringify(pin)});
-      alert('PIN bosano hoise, mone raikho. Ekhon abar Post Dao chap dao.');
-      return;
+      alert('পিন বসানো হইছে, মনে রাইখো। এখন আবার পোস্ট দাও চাপ দাও।'); return;
     }
-    if(pin!==saved){alert('PIN bhul');return;}
-    var p={title:document.getElementById('title').value,
-      text:document.getElementById('text').value,
-      img:document.getElementById('img').value,
-      date:new Date().toLocaleDateString()};
-    if(!p.title){alert('Title lekho');return;}
-    fetch(DB+"/posts.json",{method:'POST',body:JSON.stringify(p)})
-      .then(()=>{alert('Post hoise!');load();});
+    if(pin!==saved){alert('পিন ভুল');return;}
+    var p={title:title.value,text:text.value,img:img.value,date:new Date().toLocaleDateString('bn-BD')};
+    if(!p.title){alert('শিরোনাম লেখো');return;}
+    fetch(DB+"/posts.json",{method:'POST',body:JSON.stringify(p)}).then(()=>{alert('পোস্ট হইছে!');load();});
   });
 }
 function sendForm(){
-  var m="BLSC RCY Join Form%0ANaam: "+fname.value+
-    "%0AClass: "+fclass.value+"%0ARoll: "+froll.value+
-    "%0AMobile: "+fphone.value;
-  window.open("https://wa.me/?text="+m);
+  var m=encodeURIComponent("বিএলএসসি রেড ক্রিসেন্ট যুব, যোগদান ফরম\nনাম: "+fname.value+"\nশ্রেণি: "+fclass.value+"\nরোল: "+froll.value+"\nমোবাইল: "+fphone.value);
+  window.open("https://wa.me/8801934302667?text="+m);
 }
 function makeCaption(){
-  var t=document.getElementById('topic').value||'amader karjokrom';
+  var t=document.getElementById('topic').value||'আমাদের কার্যক্রম';
   document.getElementById('cap').innerText=
-   "আলহামদুলিল্লাহ! আজ "+t+" সফলভাবে সম্পন্ন হলো। "+
-   "মানবতার সেবায় BLSC Red Crescent Youth সবসময় পাশে আছে। ❤️\n"+
-   "#BLSC #RCY #RedCrescent #Bogura";
+"আলহামদুলিল্লাহ! ❤️\n\n"+
+"আজ বিয়াম ল্যাবরেটরি স্কুল এন্ড কলেজ, বগুড়ার রেড ক্রিসেন্ট যুব দলের উদ্যোগে সফলভাবে সম্পন্ন হলো "+t+"।\n\n"+
+"মানবতার সেবাই আমাদের মূল লক্ষ্য। একজন মানুষের পাশে দাঁড়ানো, বিপদে সাহায্যের হাত বাড়িয়ে দেওয়া আর সমাজের জন্য কিছু করা, এই বিশ্বাস নিয়েই আমাদের প্রতিটি পদক্ষেপ। আজকের এই আয়োজনে অংশ নেওয়া সকল শিক্ষক, শিক্ষার্থী ও স্বেচ্ছাসেবীদের প্রতি রইলো আন্তরিক কৃতজ্ঞতা ও ভালোবাসা।\n\n"+
+"আপনাদের দোয়া ও সহযোগিতা পেলে আগামীতেও আমরা এভাবেই মানুষের পাশে থাকতে চাই, ইনশাআল্লাহ।\n\n"+
+"মানবতার জয় হোক, সেবার মনোভাব ছড়িয়ে পড়ুক সবার মাঝে। 🌙\n\n"+
+"#বিএলএসসি #রেডক্রিসেন্ট #রেডক্রিসেন্টযুব #বগুড়া #মানবতারসেবা #স্বেচ্ছাসেবী #BLSC #RCY #RedCrescent #Bogura";
 }
 function copyCap(){
   navigator.clipboard.writeText(document.getElementById('cap').innerText);
-  alert('Copy hoise!');
+  alert('কপি হইছে!');
 }
 load();
 </script>
