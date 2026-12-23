@@ -1,242 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIAM Laboratory School and College Red Crescent Youth, Bogura</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#f4f8ff;color:#222}
-#intro{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border-top:10px solid #007642;border-bottom:10px solid #1565c0}
-.logos{display:flex;gap:14px;justify-content:center;align-items:center}
-.logobox{width:105px;height:105px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:4px}
-.logobox img{width:100%;height:100%;object-fit:contain}
-#intro h1{color:#d32f2f;margin:14px 0 4px;font-size:24px;line-height:1.4}
-header{background:linear-gradient(135deg,#007642,#1565c0);color:#fff;text-align:center;padding:22px 16px;border-bottom:6px solid #d32f2f}
-header .logobox{width:96px;height:96px}
-header h1{margin:12px 0 4px;font-size:23px;line-height:1.4}
-header p{margin:0}
-nav{display:flex;gap:8px;justify-content:center;padding:12px;flex-wrap:wrap;background:#fff}
-nav button{background:#fff;border:2px solid #1565c0;color:#1565c0;padding:9px 15px;border-radius:20px;font-weight:bold}
-nav button.on{background:#d32f2f;border-color:#d32f2f;color:#fff}
-section{display:none;max-width:640px;margin:auto;padding:16px}
-section.on{display:block}
-h2{color:#007642}
-.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002;white-space:pre-line;line-height:1.7;border-left:6px solid #1565c0}
-.card b{color:#d32f2f}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #bbb;border-radius:10px;font-size:16px;background:#fff}
-.btn{width:100%;background:#007642;color:#fff;border:0;padding:13px;border-radius:10px;font-size:16px;font-weight:bold;margin:6px 0}
-.btn.red{background:#d32f2f}
-.btn.blue{background:#1565c0}
-.filebtn{display:block;text-align:center;background:#eef4ff;border:2px dashed #1565c0;color:#1565c0;padding:16px;border-radius:12px;font-weight:bold;margin:8px 0;cursor:pointer}
-.post img,.post video{width:100%;border-radius:10px}
-#preview img,#preview video{width:100%;border-radius:10px;margin:6px 0}
-small{color:#777}
-.lang{display:flex;gap:8px}
-.lang button{flex:1;padding:12px;border-radius:10px;border:2px solid #1565c0;background:#fff;color:#1565c0;font-weight:bold}
-.lang button.on{background:#1565c0;color:#fff}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6f8;color:#222}
+header{background:#b3001b;color:#fff;padding:16px;text-align:center}
+.logos{display:flex;justify-content:center;gap:18px;align-items:center;margin-bottom:8px}
+.logobox{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#fff;flex:none;border:3px solid #fff}
+.logobox img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
+.logobox .blsc{transform:scale(1.3)}
+main{max-width:650px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px #0002}
+input,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
+button{background:#b3001b;color:#fff;border:0;padding:11px 18px;border-radius:9px;font-size:16px;cursor:pointer}
+.post img{width:100%;border-radius:10px;margin-top:8px}
+.small{color:#666;font-size:13px}
+.del{background:#eee;color:#b3001b;padding:6px 10px;font-size:13px}
 </style>
 </head>
 <body>
-
-<div id="intro">
-<div class="logos">
-<div class="logobox"><img src="https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg"></div>
-<div class="logobox"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/250px-Bangladesh_Red_Crescent_Society_Logo.svg.png"></div>
-</div>
-<h1>BIAM Laboratory School and College Red Crescent Youth, Bogura</h1>
-<p>Always beside humanity</p>
-</div>
-
 <header>
 <div class="logos">
-<div class="logobox"><img src="https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg"></div>
-<div class="logobox"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/250px-Bangladesh_Red_Crescent_Society_Logo.svg.png"></div>
+<div class="logobox"><img class="blsc" src="https://blscbogra.edu.bd/assets/magazine/1740907332_20d827d9-3978-4191-b228-0d8b9e97a26f.jpg" alt="BLSC"></div>
+<div class="logobox"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bangladesh_Red_Crescent_Society_Logo.svg/500px-Bangladesh_Red_Crescent_Society_Logo.svg.png" alt="RCY"></div>
 </div>
-<h1>BIAM Laboratory School and College Red Crescent Youth, Bogura</h1>
-<p>Always beside humanity</p>
+<h2 style="margin:4px">BIAM Laboratory School and College</h2>
+<div>Red Crescent Youth, Bogura</div>
 </header>
 
-<nav>
-<button class="on" onclick="tab('home',this)">Home</button>
-<button onclick="tab('committee',this)">Committee</button>
-<button onclick="tab('form',this)">Join Form</button>
-<button onclick="tab('caption',this)">Caption</button>
-</nav>
-
-<section id="home" class="on">
-<h2>Posts</h2>
-<div id="posts">Loading...</div>
+<main>
 <div class="card">
-<h3>Leader Post</h3>
-<input id="pin" type="password" placeholder="Leader PIN">
-<input id="title" placeholder="Post title">
-<textarea id="text" placeholder="Write your post"></textarea>
-<label class="filebtn" for="file">🖼️🎬 Add Photo / Video</label>
-<input id="file" type="file" accept="image/*,video/*" style="display:none" onchange="pickFile(this)">
-<div id="preview"></div>
-<button class="btn red" onclick="post()">Post Now</button>
+<h3>নতুন পোস্ট দাও</h3>
+<input id="title" placeholder="পোস্টের শিরোনাম">
+<textarea id="text" rows="4" placeholder="কী লিখতে চাও?"></textarea>
+<input id="photo" type="file" accept="image/*">
+<input id="pass" type="password" inputmode="numeric" placeholder="পাসওয়ার্ড দাও">
+<button onclick="addPost()">পোস্ট করো</button>
 </div>
-</section>
-
-<section id="committee">
-<h2>Committee</h2>
-<div class="card"><b>Chief Adviser</b><br>Aminul Islam</div>
-<div class="card"><b>Responsible Teacher</b><br>Ruhul Amin</div>
-<div class="card"><b>Leader</b><br>M M Kamruzzaman Kayes</div>
-<div class="card"><b>Deputy Leader 1</b><br>Md Himayet Ali Showmik</div>
-</section>
-
-<section id="form">
-<h2>Join Form</h2>
-<input id="fname" placeholder="Your name">
-<input id="fclass" placeholder="Class">
-<input id="froll" placeholder="Roll">
-<input id="fphone" placeholder="Your mobile number">
-<select id="fblood">
-<option value="">Blood group</option>
-<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-<option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
-</select>
-<input id="ffather" placeholder="Father's name">
-<input id="ffphone" placeholder="Father's mobile number">
-<input id="fmother" placeholder="Mother's name">
-<input id="fmphone" placeholder="Mother's mobile number">
-<textarea id="faddress" placeholder="Home address"></textarea>
-<button class="btn" onclick="sendForm()">Send on WhatsApp</button>
-</section>
-
-<section id="caption">
-<h2>Caption Generator</h2>
-<div class="lang">
-<button id="langBn" class="on" onclick="setLang('bn')">বাংলা ক্যাপশন</button>
-<button id="langEn" onclick="setLang('en')">English Caption</button>
-</div>
-<select id="ctype">
-<option value="program">Program / অনুষ্ঠান</option>
-<option value="blood">Blood Donation / রক্তদান</option>
-<option value="awareness">Awareness / সচেতনতা</option>
-<option value="training">Training / প্রশিক্ষণ</option>
-<option value="relief">Relief / ত্রাণ ও সহায়তা</option>
-<option value="day">Special Day / বিশেষ দিবস</option>
-</select>
-<input id="topic" placeholder="Topic, e.g. Blood Donation Camp">
-<input id="place" placeholder="Place (optional)">
-<button class="btn blue" onclick="makeCaption()">Make Caption</button>
-<div class="card" id="cap"></div>
-<button class="btn red" onclick="copyCap()">Copy Caption</button>
-</section>
+<div id="posts"></div>
+</main>
 
 <script>
-var DB="https://blscrcy-default-rtdb.asia-southeast1.firebasedatabase.app";
-var mediaData="", mediaType="", lang="bn";
-setTimeout(function(){document.getElementById('intro').style.display='none';},2800);
-function tab(id,btn){
-  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
-  document.getElementById(id).classList.add('on'); btn.classList.add('on');
+const PASSWORD = "6397";
+let posts = JSON.parse(localStorage.getItem("blscPosts") || "[]");
+let photoData = "";
+document.getElementById("photo").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=> photoData = r.result;
+  r.readAsDataURL(f);
+});
+function save(){ localStorage.setItem("blscPosts", JSON.stringify(posts)); }
+function show(){
+  const box = document.getElementById("posts");
+  box.innerHTML = posts.length ? "" : '<div class="card">এখনো কোনো পোস্ট নেই।</div>';
+  posts.forEach((p,i)=>{
+    const d = document.createElement("div");
+    d.className = "card post";
+    d.innerHTML = "<h3></h3><p></p>" +
+      (p.photo ? '<img src="'+p.photo+'">' : "") +
+      '<div class="small">'+p.date+'</div><br>' +
+      '<button class="del" onclick="delPost('+i+')">মুছে ফেলো</button>';
+    d.querySelector("h3").textContent = p.title;
+    d.querySelector("p").textContent = p.text;
+    box.appendChild(d);
+  });
 }
-function pickFile(input){
-  var f=input.files[0]; if(!f)return;
-  if(f.type.indexOf('video')===0 && f.size>2500000){alert('Video is too big. Please choose a video under 2.5 MB.');return;}
-  var reader=new FileReader();
-  reader.onload=function(e){
-    if(f.type.indexOf('image')===0){
-      var im=new Image();
-      im.onload=function(){
-        var c=document.createElement('canvas');
-        var scale=Math.min(1,900/im.width);
-        c.width=im.width*scale; c.height=im.height*scale;
-        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-        mediaData=c.toDataURL('image/jpeg',0.75); mediaType='image';
-        document.getElementById('preview').innerHTML='<img src="'+mediaData+'">';
-      };
-      im.src=e.target.result;
-    }else{
-      mediaData=e.target.result; mediaType='video';
-      document.getElementById('preview').innerHTML='<video controls src="'+mediaData+'"></video>';
-    }
-  };
-  reader.readAsDataURL(f);
-}
-function load(){
-  fetch(DB+"/posts.json").then(r=>r.json()).then(d=>{
-    var box=document.getElementById('posts'); box.innerHTML='';
-    if(!d){box.innerHTML='<div class="card">No posts yet.</div>';return;}
-    Object.values(d).filter(p=>p && p.title).reverse().forEach(p=>{
-      var media='';
-      if(p.media && p.mtype==='video') media='<video controls src="'+p.media+'"></video>';
-      else if(p.media) media='<img src="'+p.media+'">';
-      box.innerHTML+='<div class="card post"><h3>'+p.title+'</h3>'+media+'<p>'+p.text+'</p><small>'+p.date+'</small></div>';
-    });
-    if(box.innerHTML==='') box.innerHTML='<div class="card">No posts yet.</div>';
-  }).catch(()=>{document.getElementById('posts').innerHTML='<div class="card">Posts could not be loaded.</div>';});
-}
-function post(){
-  var pin=document.getElementById('pin').value;
-  if(pin!=="6397"){alert('Wrong PIN');return;}
-  var p={title:title.value,text:text.value,media:mediaData,mtype:mediaType,date:new Date().toLocaleDateString()};
-  if(!p.title){alert('Write a title');return;}
-  fetch(DB+"/posts.json",{method:'POST',body:JSON.stringify(p)}).then(()=>{alert('Posted!');mediaData='';document.getElementById('preview').innerHTML='';load();});
-}
-function sendForm(){
-  var m=encodeURIComponent(
-"BIAM Laboratory School and College Red Crescent Youth, Bogura\nJoin Form\n"+
-"Name: "+fname.value+"\nClass: "+fclass.value+"\nRoll: "+froll.value+
-"\nMobile: "+fphone.value+"\nBlood Group: "+fblood.value+
-"\nFather's Name: "+ffather.value+"\nFather's Mobile: "+ffphone.value+
-"\nMother's Name: "+fmother.value+"\nMother's Mobile: "+fmphone.value+
-"\nHome Address: "+faddress.value);
-  window.open("https://wa.me/8801934302667?text="+m);
-}
-function setLang(l){
-  lang=l;
-  document.getElementById('langBn').classList.toggle('on',l==='bn');
-  document.getElementById('langEn').classList.toggle('on',l==='en');
-}
-function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function makeCaption(){
-  var t=document.getElementById('topic').value.trim();
-  var place=document.getElementById('place').value.trim();
-  var type=document.getElementById('ctype').value;
-  var name="BIAM Laboratory School and College Red Crescent Youth, Bogura";
-  var out="";
-  if(lang==='bn'){
-    var heads={
-      program:["একটি সুন্দর আয়োজনের সফল সমাপ্তি।","আজকের দিনটি ছিল আমাদের জন্য বিশেষ।"],
-      blood:["এক ব্যাগ রক্ত, একটি নতুন জীবনের আশা।","রক্তদান মানেই জীবনদান।"],
-      awareness:["সচেতনতাই পারে অনেক বিপদ ঠেকাতে।","জানুন, বুঝুন, অন্যকেও জানান।"],
-      training:["শেখার মধ্য দিয়েই তৈরি হয় দক্ষ স্বেচ্ছাসেবী।","প্রশিক্ষণ শেষ, এখন মাঠে নামার পালা।"],
-      relief:["বিপদে মানুষের পাশে দাঁড়ানোই আমাদের কাজ।","সহায়তার হাত বাড়িয়ে দিলাম সাধ্যমতো।"],
-      day:["বিশেষ এই দিনে আমাদের শ্রদ্ধা ও ভালোবাসা।","দিনটি আমাদের জন্য গর্বের।"]
-    };
-    out=pick(heads[type])+"\n\n"+
-    name+"-এর উদ্যোগে"+(place?" "+place+"-এ":"")+" অনুষ্ঠিত হলো "+(t||"আমাদের কার্যক্রম")+"।\n\n"+
-    "মানবতার সেবা, শৃঙ্খলা আর দলগত কাজ, এই তিনটি বিষয়কে সামনে রেখেই আমাদের প্রতিটি কার্যক্রম সাজানো হয়। আজকের আয়োজনে অংশ নেওয়া সকল শিক্ষক, শিক্ষার্থী ও স্বেচ্ছাসেবীর প্রতি আন্তরিক ধন্যবাদ। আপনাদের সহযোগিতাই আমাদের এগিয়ে যাওয়ার শক্তি।\n\n"+
-    "আগামীতেও আমরা এভাবেই মানুষের পাশে থাকতে চাই।\n\n"+
-    "#রেডক্রিসেন্ট #রেডক্রিসেন্টযুব #বগুড়া #মানবতারসেবা #স্বেচ্ছাসেবী #RedCrescent #RCY #Bogura";
-  }else{
-    var headsEn={
-      program:["A successful end to a wonderful program.","Today was a special day for our team."],
-      blood:["One bag of blood can save a life.","Donate blood, give someone a second chance."],
-      awareness:["Awareness can prevent many dangers.","Know it, understand it, share it."],
-      training:["Training builds skilled volunteers.","Training complete, now we are ready for the field."],
-      relief:["Standing beside people in need is our duty.","We extended our helping hand as much as we could."],
-      day:["Respect and love on this special day.","A day of pride for all of us."]
-    };
-    out=pick(headsEn[type])+"\n\n"+
-    name+" organized "+(t||"our program")+(place?" at "+place:"")+".\n\n"+
-    "Service to humanity, discipline and teamwork guide everything we do. Heartfelt thanks to all the teachers, students and volunteers who joined today's program. Your support is the strength behind our journey.\n\n"+
-    "We hope to keep standing beside people in the days ahead.\n\n"+
-    "#RedCrescent #RedCrescentYouth #RCY #Bogura #Humanity #Volunteer #BDRCS";
+function addPost(){
+  if(document.getElementById("pass").value !== PASSWORD){
+    alert("পাসওয়ার্ড ভুল"); return;
   }
-  document.getElementById('cap').innerText=out;
+  const title = document.getElementById("title").value.trim();
+  const text = document.getElementById("text").value.trim();
+  if(!title && !text && !photoData){ alert("আগে কিছু লেখো"); return; }
+  posts.unshift({title:title||"পোস্ট", text:text, photo:photoData,
+    date:new Date().toLocaleString("bn-BD")});
+  save(); show();
+  document.getElementById("title").value="";
+  document.getElementById("text").value="";
+  document.getElementById("photo").value="";
+  photoData="";
+  document.getElementById("posts").scrollIntoView({behavior:"smooth"});
 }
-function copyCap(){
-  navigator.clipboard.writeText(document.getElementById('cap').innerText);
-  alert('Copied!');
+function delPost(i){
+  const p = prompt("পাসওয়ার্ড দাও");
+  if(p !== PASSWORD){ alert("পাসওয়ার্ড ভুল"); return; }
+  posts.splice(i,1); save(); show();
 }
-load();
+show();
 </script>
 </body>
 </html>
